@@ -85,6 +85,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://letmetrythis.dev/blog/welcome-en.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://letmetrythis.dev/blog/ai-readiness-warum-unternehmen-nicht-mit-dem-tool-beginnen-sollten.html</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>monthly</changefreq>
