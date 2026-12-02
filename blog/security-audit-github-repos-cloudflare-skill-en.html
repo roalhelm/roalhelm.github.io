@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="I audited all 36 of my GitHub repos and scripts with Cloudflare&#x27;s security audit skill. How the skill works and how to run it yourself." />
+  <meta name="keywords" content="security audit, GitHub repository security, Cloudflare security audit skill, Claude Code, AI security review, secure PowerShell scripts, Intune remediation, IntuneAutomation MCP, Workplace Ninja Summit 2026, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="en" />
+  <meta property="article:published_time" content="2026-12-02T00:00:00+01:00" />
+  <meta property="article:modified_time" content="2026-12-02T00:00:00+01:00" />
+  <meta property="article:section" content="Security &amp; AI" />
+  <meta property="article:tag" content="Security audit" />
+  <meta property="article:tag" content="GitHub" />
+  <meta property="article:tag" content="Claude Code" />
+  <meta property="article:tag" content="PowerShell" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/security-audit-github-repos-cloudflare-skill-en.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/security-audit-github-repos-cloudflare-skill.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/security-audit-github-repos-cloudflare-skill-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/security-audit-github-repos-cloudflare-skill.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Less Talk, More Action: A Security Audit of All My GitHub Repos" />
+  <meta property="og:description" content="How I audited all 36 of my repos and scripts with Cloudflare&#x27;s security audit skill so I can keep sharing them with confidence. Including a how-to." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/security-audit-github-repos-cloudflare-skill-en.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-security-audit-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Cover image: Less talk, more action. Security audit with Cloudflare&#x27;s skill, 36 repos audited" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Less Talk, More Action: A Security Audit of All My GitHub Repos" />
+  <meta name="twitter:description" content="How I audited all 36 of my repos and scripts with Cloudflare&#x27;s security audit skill so I can keep sharing them with confidence. Including a how-to." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-security-audit-en.png" />
+  <title>Security Audit with Cloudflare&#x27;s Skill | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Less Talk, More Action: A Security Audit of All My GitHub Repos",
+      "description": "I audited all 36 of my GitHub repos and scripts with Cloudflare's security audit skill. How the skill works and how to run it yourself.",
+      "articleSection": "Security & AI",
+      "keywords": [
+        "security audit",
+        "GitHub repository security",
+        "Cloudflare security audit skill",
+        "Claude Code",
+        "AI security review",
+        "secure PowerShell scripts",
+        "Intune remediation",
+        "IntuneAutomation MCP",
+        "Workplace Ninja Summit 2026"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-security-audit-en.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about-en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/security-audit-github-repos-cloudflare-skill-en.html"
+      },
+      "mentions": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "Cloudflare security-audit skill",
+          "codeRepository": "https://github.com/cloudflare/security-audit-skill",
+          "license": "https://opensource.org/licenses/MIT"
+        },
+        {
+          "@type": "Event",
+          "name": "Workplace Ninja Summit 2026"
+        }
+      ],
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Cloudflare's security audit skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An open-source skill under the MIT licence that turns an AI coding agent such as Claude Code into a security auditor. It audits a repository in six phases from reconnaissance to the report and only confirms vulnerabilities that an independent agent could not disprove."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install the security audit skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With the Skills CLI: npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit. Add --global to make it available in all projects. You need a coding agent with tool use and parallel sub-agents, plus Node.js."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the skill change my code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The skill describes fixes but does not apply them. By default the reports are written outside the repository to ~/security-audit-skill/<repo-name>/run-<N>."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a single run enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. According to Cloudflare, a single run in their tests found roughly half of what repeated runs found in total. Later runs build on the earlier results."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an AI audit replace a penetration test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An AI audit is a great starting point and finds a lot, but you still have to verify the results yourself, and it does not replace a professional penetration test."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index-en.html" aria-label="LetMeTryThis.dev homepage">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <a href="../index-en.html#blog">Blog</a>
+      <a href="../index-en.html#projects">Projects</a>
+      <a href="../index-en.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Check Microsoft endpoint reachability and service status</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Find the right script for an unhealthy Windows client</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>All Windows updates with KB and build, refreshed daily from Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about-en.html">About</a>
+      <a href="security-audit-github-repos-cloudflare-skill.html" hreflang="de">DE</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">Security · GitHub · AI · 2 December 2026</p>
+    <h1>Less Talk, More Action: A Security Audit of All My GitHub Repos</h1>
+
+    <p><em>Or: how one session at Workplace Ninja Summit got me to sweep my own doorstep.</em></p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-security-audit-en.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-security-audit-en.png" alt="Cover image: Less talk, more action. Security audit with Cloudflare's skill, 36 repos audited" width="1200" height="627" /></a>
+      <figcaption>Audit first, then share with confidence.</figcaption>
+    </figure>
+    <p><strong>In short:</strong> After Ugur Koc's session at <a href="workplace-ninjas-summit-2026-en.html">Workplace Ninja Summit 2026</a> I audited all 36 of my GitHub repositories and scripts with Cloudflare's security audit skill. There were a few spots I did not want to leave as they were, and they are fixed now. In this post I show how the skill works, how to run it yourself, what to look out for when reviewing the results, and how I now use the IntuneAutomation MCP to write new scripts properly from the start.</p>
+
+    <h2>Listening is easy</h2>
+    <p>If you go to conferences, you know the feeling: you sit in a great session, nod at the right moments and think "True, I should do that too". Then you go home, everyday life takes over, and "I should do that" turns into "some day".</p>
+    <p>At Workplace Ninja Summit 2026, Ugur Koc's session caught me right at that point. This time I did not want to just nod, I wanted to actually do it. Less talk, more action.</p>
+
+    <h2>Why my own repos?</h2>
+    <p>I share a lot. Remediation scripts for Intune, Windows Update tools, dashboards, small helpers for everyday admin work. Most of it is public on GitHub so that others can use it.</p>
+    <p>That is exactly the point: when someone rolls out one of my scripts as SYSTEM on their clients, they trust me. So I need to be sure I am not causing any harm. No gap an attacker can exploit, no outdated dependency with a known vulnerability.</p>
+    <p>And honestly: a lot piles up over the years. Repos I created a long time ago. Test scripts that stayed public. Code I would write differently today. I simply no longer knew exactly what was in all of them.</p>
+
+    <h2>What is Cloudflare's security audit skill?</h2>
+    <p>In June 2026 Cloudflare released its security audit skill as open source under the MIT licence: <a href="https://github.com/cloudflare/security-audit-skill" rel="noopener" target="_blank">github.com/cloudflare/security-audit-skill</a>. At its core, a skill is a set of instructions that puts an AI coding agent such as Claude Code into a specific role. In this case, the role of a security auditor.</p>
+    <p>According to Cloudflare, this is the very skill their internal vulnerability discovery system across many repositories grew out of. The public skill is the starting point, designed for one repository per run.</p>
+
+    <h2>How the skill works: six phases</h2>
+    <p>What convinced me: the skill does not just scan for suspicious patterns and dump a long list. It works in six clearly separated phases:</p>
+    <ol>
+    <li><strong>Reconnaissance:</strong> Several agents map the architecture, trust boundaries and the inputs through which data enters the program. The result is an architecture description and a coverage ledger, a list of every area that needs to be checked.</li>
+    <li><strong>Hunting:</strong> Isolated "hunter" agents are assigned areas from that ledger and look specifically for ways to attack them. Depending on the code, they load matching specialist files, for example for supply chain and CI, cloud and deployment, web and authentication, or AI applications. A coverage critic then checks whether any areas were missed.</li>
+    <li><strong>Validation:</strong> Every suspicion goes to a fresh agent that tries to disprove it. The agent that finds something is never the one that confirms it.</li>
+    <li><strong>Structured output:</strong> Everything ends up in a <code>findings.json</code> with three clear verdicts: confirmed, needs validation, or rejected. A small Node.js script checks the file against a fixed schema.</li>
+    <li><strong>Independent verification:</strong> New agents check the claims about the source code once more.</li>
+    <li><strong>Report:</strong> At the end you get a <code>REPORT.md</code> as an overview, a <code>FINDINGS-DETAIL.md</code> with details on the confirmed findings, and a <code>NEEDS-VALIDATION.md</code> with the open points.</li>
+    </ol>
+    <p>What matters to me: a vulnerability only counts as confirmed when the complete path from the entry point to the vulnerable spot can be traced. If a single fact is missing, it is marked "needs validation" and gets no severity. And by Cloudflare's rules, a missing extra layer of protection is not a vulnerability yet, just a hardening note. That keeps the list short and honest.</p>
+
+    <h2>How to run the skill yourself</h2>
+    <p>Installation is a single command via the Skills CLI:</p>
+    <pre class="code-block"><code>npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit</code></pre>
+    <p>With <code>--global</code> the skill is available in all your projects. You need a coding agent whose model supports tool use and parallel sub-agents, plus Node.js for the two validator scripts.</p>
+    <p>Then start your agent in the repository and type, for example:</p>
+    <pre class="code-block"><code>security audit this codebase
+find security vulnerabilities in ./src
+do a security review, output to ~/audits/my-project</code></pre>
+    <p>A clear audit request runs the full workflow with all six phases. If you only ask a targeted security question, the skill answers in guidance mode without creating report files. If you do not specify a location, the results go to <code>~/security-audit-skill/&lt;repo-name&gt;/run-&lt;N&gt;</code>, outside your repository. The skill only writes into your repository if you explicitly choose a folder that Git ignores.</p>
+    <p>One thing worth knowing: the skill may only execute code from the audited project, such as builds, tests or fuzzers, inside an isolated sandbox without network access. Without one, it only reads the source code and marks suspicions as "needs validation" instead of trying them out.</p>
+
+    <h2>My approach across 36 repos</h2>
+    <p>I ran the skill across all 36 of my repositories, 15 of them public. I did not only look at the current state but at all branches and the Git history, because anything that was committed once still sits in an old commit after you delete it.</p>
+    <p>Cloudflare itself says that in their tests a single run found roughly half of what repeated runs found in total. Runs build on each other: the skill uses earlier results to close gaps and recheck changed code. For important repos, a second pass is worth it.</p>
+
+    <h2>Reviewing the results: AI finds, I decide</h2>
+    <p>A report is only the beginning. This is how I handled the results:</p>
+    <ul>
+    <li><strong>Read the overview first.</strong> <code>REPORT.md</code> shows what is critical and what can wait. That is where I started.</li>
+    <li><strong>Trace every confirmed finding.</strong> <code>FINDINGS-DETAIL.md</code> describes the path through the code and a minimal fix. I looked at every spot in the code myself before changing anything.</li>
+    <li><strong>Do not ignore the open points.</strong> Anything the skill cannot settle on its own, such as settings outside the repository, goes into <code>NEEDS-VALIDATION.md</code>. That part is my job.</li>
+    <li><strong>Have the fixes reviewed too.</strong> The skill itself does not change any code. Claude prepared the fixes as pull requests, and I read, tested and merged them. Interesting detail: the review of one fix turned up two more gaps, which were then closed in a second PR. Fixes need a second pair of eyes as well.</li>
+    </ul>
+
+    <h2>What I found</h2>
+    <p>It was not entirely clean:</p>
+    <ul>
+    <li><strong>A remediation script that started a file from a folder every user can write to.</strong> The script runs as SYSTEM. Together, that is a classic path to privilege escalation. The tool is now stored in a protected folder and only started if its Microsoft signature is valid.</li>
+    <li><strong>A web dashboard without a Content Security Policy</strong> and with CDN scripts that were not pinned by hash. Plus a few outdated npm packages. All updated and hardened.</li>
+    <li><strong>Missing protections in the GitHub settings</strong>, for example Dependabot alerts. They take a few minutes to switch on and will report on their own whenever a dependency has a known vulnerability.</li>
+    </ul>
+
+    <h2>What I take away</h2>
+    <ul>
+    <li><strong>Scripts with SYSTEM rights deserve special attention.</strong> Every path, every download, every started file is a possible point of attack.</li>
+    <li><strong>One run is not a free pass.</strong> Multiple passes find more, and new code needs new checks.</li>
+    <li><strong>Turning on protections takes minutes.</strong> GitHub's security features are free and save a lot of work.</li>
+    <li><strong>Clean up before the audit.</strong> The agent reads everything in the repository. And for customer code, check first whether it may be sent through an AI model at all.</li>
+    <li><strong>AI makes it easy to start, the responsibility stays with me.</strong> The skill found the issues, Claude suggested fixes, but I read, decided and merged myself. It does not replace a professional penetration test.</li>
+    </ul>
+
+    <h2>The next step: writing new scripts properly from the start</h2>
+    <p>The audit looks back at what already exists. Just as important to me is that new scripts do not end up with the same weaknesses. So right afterwards I added the IntuneAutomation MCP server to Claude as a custom connector: <a href="https://www.intuneautomation.com/mcp/" rel="noopener" target="_blank">intuneautomation.com/mcp</a>.</p>
+    <p>The server gives Claude access to the IntuneAutomation script library. It is read-only, never touches my tenant and runs nothing itself. Through it, Claude can do four things:</p>
+    <ul>
+    <li><strong><code>search_scripts</code>:</strong> search the library for matching scripts</li>
+    <li><strong><code>get_script</code>:</strong> fetch a complete script</li>
+    <li><strong><code>get_script_metadata</code>:</strong> look up the permissions and parameters a script needs</li>
+    <li><strong><code>get_script_authoring_guide</code>:</strong> fetch the guide the library's scripts are written to</li>
+    </ul>
+    <p>For me that has two benefits. First, before writing a new script Claude checks whether there is already a proven solution I can reuse. Second, new scripts follow the same style and quality as the library, with clear parameters, documented permissions and a consistent structure. Audit first, then write new scripts the right way.</p>
+    <p>A small setup tip: with "Sign in now" I got an error during OAuth registration. With "No sign-in" it worked right away, which makes sense, since the server does not need a login.</p>
+
+    <h2>FAQ: security audits with AI</h2>
+    <h3>What is Cloudflare&#x27;s security audit skill?</h3>
+    <p>An open-source skill under the MIT licence that turns an AI coding agent such as Claude Code into a security auditor. It audits a repository in six phases from reconnaissance to the report and only confirms vulnerabilities that an independent agent could not disprove.</p>
+    <h3>How do I install the security audit skill?</h3>
+    <p>With the Skills CLI: npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit. Add --global to make it available in all projects. You need a coding agent with tool use and parallel sub-agents, plus Node.js.</p>
+    <h3>Does the skill change my code?</h3>
+    <p>No. The skill describes fixes but does not apply them. By default the reports are written outside the repository to ~/security-audit-skill/&lt;repo-name&gt;/run-&lt;N&gt;.</p>
+    <h3>Is a single run enough?</h3>
+    <p>Not always. According to Cloudflare, a single run in their tests found roughly half of what repeated runs found in total. Later runs build on the earlier results.</p>
+    <h3>Does an AI audit replace a penetration test?</h3>
+    <p>No. An AI audit is a great starting point and finds a lot, but you still have to verify the results yourself, and it does not replace a professional penetration test.</p>
+    <h2>Conclusion: do, don't just nod</h2>
+    <p>Thanks to Ugur Koc for the nudge. Sometimes it takes exactly that kind of session to turn "I should" into "I did".</p>
+    <p>My tip: take an hour, install the skill and run it across your own repos. Not because you did something wrong, but because afterwards you know for sure. Either way, I can now keep sharing my scripts with confidence, and new ones follow a clear standard from the start.</p>
+    <p>And if you still find something in one of my repos: please let me know, ideally as an issue on <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>.</p>
+
+    <p><a class="button" href="https://github.com/cloudflare/security-audit-skill" rel="noopener" target="_blank">Cloudflare's security audit skill on GitHub</a> <a class="button button-secondary" href="../index-en.html#blog">More posts</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum-en.html">Imprint</a>
+      •
+      <a href="../datenschutz-en.html">Privacy</a>
+      •
+      <a href="../apps/hermescontrol-support-en.html">App support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>
