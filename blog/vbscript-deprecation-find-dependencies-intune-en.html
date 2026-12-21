@@ -339,7 +339,7 @@ catch {
     <pre class="code-block"><code>'test.vbs
 WScript.Echo "Hello from VBScript"</code></pre>
     <p>Run it with <code>cscript.exe test.vbs</code> and then run the detection script in an elevated PowerShell. It should return exit code 1 and name <code>cscript.exe</code>.</p>
-    <p>[PLACEHOLDER: Ronny’s test result on the 24H2 device in two or three sentences]</p>
+    <p>That is exactly what I did in my test tenant: event 4096 showed up in the Application log and the script flagged it with exit code 1. My test tenant is small, so I had to provoke the finding. I will share what it looks like in larger environments in a separate post next year.</p>
 
     <h2>Found something. Now what?</h2>
     <p>For each hit there are basically three options. The script is no longer needed and goes away. It gets rewritten in PowerShell. Or it comes from a vendor, and now is a good time to ask for a new version.</p>

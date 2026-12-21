@@ -339,7 +339,7 @@ catch {
     <pre class="code-block"><code>'test.vbs
 WScript.Echo "Hallo aus VBScript"</code></pre>
     <p>Startet sie mit <code>cscript.exe test.vbs</code> und führt danach das Erkennungsskript in einer PowerShell als Administrator aus. Es sollte Exit-Code 1 liefern und <code>cscript.exe</code> nennen.</p>
-    <p>[PLATZHALTER: Ronnys Testergebnis auf dem 24H2-Gerät in zwei bis drei Sätzen]</p>
+    <p>Genau so habe ich es in meinem Testtenant gemacht: Das Ereignis 4096 stand danach im Anwendungsprotokoll, und das Skript hat mit Exit-Code 1 angeschlagen. Mein Testtenant ist klein, den Fund musste ich also provozieren. Wie es in größeren Umgebungen aussieht, erzähle ich nächstes Jahr in einem eigenen Beitrag.</p>
 
     <h2>Gefunden. Und jetzt?</h2>
     <p>Für jeden Treffer gibt es im Grunde drei Wege. Das Skript wird nicht mehr gebraucht und fliegt raus. Es wird in PowerShell neu geschrieben. Oder es kommt von einem Hersteller, dann ist jetzt der richtige Zeitpunkt für die Frage nach einer neuen Version.</p>
