@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="Intune maintenance windows for Windows updates are now generally available. My test shows when they apply and why deadlines still win." />
+  <meta name="keywords" content="Intune maintenance windows, Windows Update maintenance window, Windows Update for Business, Intune driver updates, Windows Autopatch, update rings, deadline, hotpatch, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="en" />
+  <meta property="article:published_time" content="2026-12-23T00:00:00+01:00" />
+  <meta property="article:modified_time" content="2026-12-23T00:00:00+01:00" />
+  <meta property="article:section" content="Windows Update" />
+  <meta property="article:tag" content="Intune" />
+  <meta property="article:tag" content="Windows Update" />
+  <meta property="article:tag" content="Maintenance windows" />
+  <meta property="article:tag" content="Autopatch" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/intune-maintenance-windows-windows-updates-en.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/intune-wartungsfenster-windows-updates.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/intune-maintenance-windows-windows-updates-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/intune-wartungsfenster-windows-updates.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Maintenance windows for Windows updates in Intune: when they work and when they don&#x27;t" />
+  <meta property="og:description" content="Maintenance windows for OS and driver updates in Intune, tested: settings, prerequisites and pitfalls with deferrals, deadlines and Autopatch." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/intune-maintenance-windows-windows-updates-en.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-wartungsfenster-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Cover image: maintenance windows for Windows updates in Intune, showing update action, repeat schedule, duration and the deadline and expedited update exceptions" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Maintenance windows for Windows updates in Intune: when they work and when they don&#x27;t" />
+  <meta name="twitter:description" content="Maintenance windows for OS and driver updates in Intune, tested: settings, prerequisites and pitfalls with deferrals, deadlines and Autopatch." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-wartungsfenster-en.png" />
+  <title>Intune maintenance windows for updates | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Maintenance windows for Windows updates in Intune: when they work and when they don't",
+      "description": "Intune maintenance windows for Windows updates are now generally available. My test shows when they apply and why deadlines still win.",
+      "articleSection": "Windows Update",
+      "keywords": [
+        "Intune maintenance windows",
+        "Windows Update",
+        "Driver updates",
+        "Windows Autopatch",
+        "Update rings"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-wartungsfenster-en.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/intune-maintenance-windows-windows-updates-en.html"
+      },
+      "about": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Microsoft Intune"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Windows Update"
+        }
+      ],
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which Windows version do I need for maintenance windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Windows 11 24H2 or later with the February 2026 security update or newer. Windows 10 does not support maintenance windows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the maintenance window apply to drivers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. According to Microsoft it covers all Windows Update content: security updates and hotpatch, .NET, Defender, drivers, firmware and feature updates. App updates are not covered yet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Windows still restart outside the window?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Expired deadlines with grace period, expedited updates and user-initiated updates can run outside it. An action started inside the window also runs to completion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which time zone does the maintenance window use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The local time of each device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the maintenance window replace active hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Active hours protect the user's working time. The window defines when update actions may start. If a device misses its window, active hours do not step in as a fallback."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index-en.html" aria-label="LetMeTryThis.dev homepage">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <a href="../index-en.html#blog">Blog</a>
+      <a href="../index-en.html#projects">Projects</a>
+      <a href="../index-en.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Check Microsoft endpoint reachability and service status</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Find the right script for an unhealthy Windows client</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>All Windows updates with KB and build, refreshed daily from Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about-en.html">About</a>
+      <a href="intune-wartungsfenster-windows-updates.html" hreflang="de">DE</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">Windows Update · Intune · 23 December 2026</p>
+    <h1>Maintenance windows for Windows updates in Intune: when they work and when they don&#x27;t</h1>
+
+    <p><strong>[PLACEHOLDER OPENING: your concrete trigger in one or two sentences, for example the question whether the point-of-sale PCs could only patch at night]</strong></p>
+    <p>Since December there is a dedicated, generally available setting for exactly that in Intune: maintenance windows for Windows updates. They arrived with service release 2611, and Microsoft declared them generally available in mid-December. I tried them in my test tenant because I wanted to know whether "only during the window" really means only during the window.</p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-wartungsfenster-en.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-wartungsfenster-en.png" alt="Cover image: maintenance windows for Windows updates in Intune, showing update action, repeat schedule, duration and the deadline and expedited update exceptions" width="1200" height="627" /></a>
+      <figcaption>The window says when, not what.</figcaption>
+    </figure>
+    <p><strong>In short:</strong> An Intune maintenance window controls when Windows Update is allowed to start an action. It does not control what gets installed, and it does not promise when it finishes. Deadlines, expedited updates and users clicking "Install" themselves still take priority. For kiosks and special-purpose devices this is a real step forward. For regular workstations I am sticking with deadlines.</p>
+
+    <h2>What Microsoft built with maintenance windows</h2>
+    <p>Maintenance windows are a Windows 11 feature described on the <a href="https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/maintenance-windows-for-cloud-managed-systems/4508203" rel="noopener" target="_blank">Windows IT Pro Blog</a>. Since 2611, Intune has its own experience for it, now generally available according to the <a href="https://techcommunity.microsoft.com/blog/microsoftintuneblog/what%E2%80%99s-new-in-microsoft-intune-%E2%80%93-december/4537398" rel="noopener" target="_blank">Intune blog for December</a>: <em>Devices &gt; Manage devices &gt; Maintenance windows &gt; Create profile</em>.</p>
+    <p>You need Windows 11 24H2 or later with the February 2026 security update or newer. Older devices accept the profile and simply ignore it. You can look up which build belongs to which update in my <a href="/windows-update-dashboard/">Update Dashboard</a>. According to Microsoft, the window covers all Windows Update content: monthly security updates and hotpatch, .NET, Defender, drivers, firmware and feature updates. App updates are planned for later.</p>
+    <p>The profile comes down to three decisions:</p>
+    <ul>
+    <li><strong>Update action:</strong> "Download, install and restart" (everything inside the window), "Install and restart" (download may happen earlier) or "Restart only" (only the restart is controlled).</li>
+    <li><strong>Repeat schedule:</strong> one-time, daily, weekly or monthly, either by day or by week, for example every first Thursday.</li>
+    <li><strong>Duration:</strong> 2 to 24 hours, in the device's local time. There is no tenant time zone to worry about.</li>
+    </ul>
+
+    <h2>The window says when, not what</h2>
+    <p>This was the key point for me when reading the docs. What a device is offered is still decided by update rings, feature and quality policies, driver policies and their deferrals. The window only decides when that can turn into an action.</p>
+    <p>That creates a trap. If an update is still deferred when the window opens, nothing happens in that window. With a seven-day deferral and a Saturday window, Tuesday's Patch Tuesday update lands on the Saturday after next. If you don't do that math, you will wonder about "forgotten" devices.</p>
+
+    <h2>How I tested maintenance windows</h2>
+    <p>My setup in the test tenant:</p>
+    <ul>
+    <li>Two devices on Windows 11 <strong>[VERSION AND BUILD]</strong> in a pilot group</li>
+    <li>An update ring with no deferral and a <strong>[X]</strong>-day deadline, so the window has a chance</li>
+    <li>A maintenance window with "Install and restart", daily from <strong>[TIME]</strong> for two hours</li>
+    <li>Device A stayed on, device B was powered off during the window</li>
+    </ul>
+    <p>I checked the timestamps in update history, in Event Viewer (WindowsUpdateClient) and in the Intune report.</p>
+
+    <h2>What happened</h2>
+    <p><strong>[RESULT DEVICE A]</strong></p>
+    <p><strong>[RESULT DEVICE B]</strong></p>
+    <p><strong>[RESULT MANUAL CHECK OUTSIDE THE WINDOW]</strong></p>
+    <p><strong>[RESULT TIME FROM PROFILE CREATION TO DEVICE]</strong></p>
+    <p><strong>[WHAT DID NOT WORK OR SURPRISED YOU]</strong></p>
+
+    <h2>Deadlines always win</h2>
+    <p>A maintenance window is not a shield. Once the deadline and grace period expire, Windows installs and restarts whether a window is open or not. The same goes for expedited quality updates and anything a user starts. Microsoft is also clear that an action started inside the window runs to completion, even past the end of the window. Windows just won't kick off a restart right before the window closes.</p>
+    <p>In practice the deadline has to be longer than the gap to the next window. With a weekly window that means at least seven days plus deferral. Otherwise the window never gets a chance.</p>
+
+    <h2>Maintenance windows and Windows Autopatch</h2>
+    <p>Autopatch creates its own policies per ring, and the maintenance window is an additional policy next to them. They don't conflict, but the recommended Autopatch deadlines are short: immediate in the test ring, a few days in the last ring. A weekly window will often be overtaken. On Autopatch devices I would start with "Restart only" and just move the restart to the night.</p>
+    <p><strong>[YOUR AUTOPATCH EXPERIENCE OR "I have not tested this with Autopatch yet."]</strong></p>
+
+    <h2>Intune won't tell you whether it worked</h2>
+    <p>The profile status in Intune only shows whether the setting reached the device. Whether an update actually ran inside the window is not shown there. For that you need update history on the device, the Windows Update reports or your own reporting. And if a client doesn't patch at all, a script from my <a href="/ClientFixPage/">Client Fix Page</a> might help.</p>
+
+    <h2>Which devices maintenance windows are worth it for</h2>
+    <p>Microsoft recommends maintenance windows for userless and critical devices: kiosks, point of sale, info screens, lab machines, medical equipment. There, "please don't restart during the day" is a real requirement, and one-time windows fit planned maintenance slots nicely. For regular workstations Microsoft still recommends deadlines, and I agree.</p>
+
+    <h2>Frequently asked questions about Intune maintenance windows</h2>
+    <h3>Which Windows version do I need for maintenance windows?</h3>
+    <p>Windows 11 24H2 or later with the February 2026 security update or newer. Windows 10 does not support maintenance windows.</p>
+    <h3>Does the maintenance window apply to drivers?</h3>
+    <p>Yes. According to Microsoft it covers all Windows Update content: security updates and hotpatch, .NET, Defender, drivers, firmware and feature updates. App updates are not covered yet.</p>
+    <h3>Can Windows still restart outside the window?</h3>
+    <p>Yes. Expired deadlines with grace period, expedited updates and user-initiated updates can run outside it. An action started inside the window also runs to completion.</p>
+    <h3>Which time zone does the maintenance window use?</h3>
+    <p>The local time of each device.</p>
+    <h3>Does the maintenance window replace active hours?</h3>
+    <p>No. Active hours protect the user&#x27;s working time. The window defines when update actions may start. If a device misses its window, active hours do not step in as a fallback.</p>
+
+    <h2>My take</h2>
+    <p><strong>[TWO TO THREE SENTENCES FROM YOUR TEST]</strong></p>
+
+    <p><a class="button" href="/windows-update-dashboard/">Open the Update Dashboard</a> <a class="button button-secondary" href="../index-en.html#blog">More posts</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum-en.html">Imprint</a>
+      •
+      <a href="../datenschutz-en.html">Privacy</a>
+      •
+      <a href="../apps/hermescontrol-support-en.html">App support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>
