@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-  <meta name="description" content="Intune-Wartungsfenster für Windows Updates sind jetzt allgemein verfügbar. Mein Test zeigt, wann sie greifen und warum Deadlines trotzdem gewinnen." />
+  <meta name="description" content="Intune-Wartungsfenster für Windows Updates sind jetzt allgemein verfügbar. Wann sie greifen und warum Deadlines trotzdem gewinnen." />
   <meta name="keywords" content="Intune Wartungsfenster, Maintenance Windows Intune, Windows Update Wartungsfenster, Windows Update for Business, Treiberupdates Intune, Windows Autopatch, Update-Ringe, Deadline, Hotpatch, LetMeTryThis.dev" />
   <meta name="author" content="Ronny Alhelm" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -22,7 +22,7 @@
   <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/intune-wartungsfenster-windows-updates.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Wartungsfenster für Windows Updates in Intune: wann sie greifen und wann nicht" />
-  <meta property="og:description" content="Wartungsfenster für OS- und Treiberupdates in Intune im Test: Einstellungen, Voraussetzungen, Stolperfallen mit Rückstellung, Deadline und Autopatch." />
+  <meta property="og:description" content="Wartungsfenster für OS- und Treiberupdates in Intune: Einstellungen, Voraussetzungen, Stolperfallen mit Rückstellung, Deadline und Autopatch." />
   <meta property="og:url" content="https://letmetrythis.dev/blog/intune-wartungsfenster-windows-updates.html" />
   <meta property="og:site_name" content="LetMeTryThis.dev" />
   <meta property="og:locale" content="de_DE" />
@@ -33,7 +33,7 @@
   <meta property="og:image:alt" content="Titelbild: Wartungsfenster für Windows Updates in Intune, mit Update-Aktion, Wiederholung, Dauer und den Ausnahmen Deadline und Expedited Update" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Wartungsfenster für Windows Updates in Intune: wann sie greifen und wann nicht" />
-  <meta name="twitter:description" content="Wartungsfenster für OS- und Treiberupdates in Intune im Test: Einstellungen, Voraussetzungen, Stolperfallen mit Rückstellung, Deadline und Autopatch." />
+  <meta name="twitter:description" content="Wartungsfenster für OS- und Treiberupdates in Intune: Einstellungen, Voraussetzungen, Stolperfallen mit Rückstellung, Deadline und Autopatch." />
   <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-wartungsfenster.png" />
   <title>Intune Wartungsfenster für Windows Updates | LetMeTryThis.dev</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
@@ -48,7 +48,7 @@
     {
       "@type": "BlogPosting",
       "headline": "Wartungsfenster für Windows Updates in Intune: wann sie greifen und wann nicht",
-      "description": "Intune-Wartungsfenster für Windows Updates sind jetzt allgemein verfügbar. Mein Test zeigt, wann sie greifen und warum Deadlines trotzdem gewinnen.",
+      "description": "Intune-Wartungsfenster für Windows Updates sind jetzt allgemein verfügbar. Wann sie greifen und warum Deadlines trotzdem gewinnen.",
       "articleSection": "Windows Update",
       "keywords": [
         "Intune Wartungsfenster",
@@ -169,13 +169,13 @@
     <p class="eyebrow">Windows Update · Intune · 23. Dezember 2026</p>
     <h1>Wartungsfenster für Windows Updates in Intune: wann sie greifen und wann nicht</h1>
 
-    <p><strong>[PLATZHALTER EINSTIEG: dein konkreter Anlass in ein bis zwei Sätzen, zum Beispiel die Frage, ob die Kassen-PCs nicht einfach nur nachts patchen können]</strong></p>
-    <p>Seit Dezember gibt es dafür endlich eine eigene, allgemein verfügbare Einstellung in Intune: Wartungsfenster für Windows Updates. Eingeführt wurden sie mit dem Service Release 2611, Mitte Dezember hat Microsoft sie für allgemein verfügbar erklärt. Ich habe sie im Testtenant ausprobiert, weil ich wissen wollte, ob „nur im Fenster“ auch wirklich „nur im Fenster“ heißt.</p>
+    <p>Nachts patchen, tagsüber in Ruhe arbeiten. Für Kiosk-PCs, Kassen oder Infoscreens war das mit Intune bisher nur über Umwege mit aktiven Stunden und Deadlines zu haben.</p>
+    <p>Seit Dezember gibt es dafür endlich eine eigene, allgemein verfügbare Einstellung: Wartungsfenster für Windows Updates. Eingeführt wurden sie mit dem Service Release 2611, Mitte Dezember hat Microsoft sie für allgemein verfügbar erklärt. Ich habe sie in meinem Testtenant eingerichtet, weil ich wissen will, ob „nur im Fenster“ auch wirklich „nur im Fenster“ heißt.</p>
     <figure class="post-figure">
       <a href="../assets/img/social-preview-wartungsfenster.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-wartungsfenster.png" alt="Titelbild: Wartungsfenster für Windows Updates in Intune, mit Update-Aktion, Wiederholung, Dauer und den Ausnahmen Deadline und Expedited Update" width="1200" height="627" /></a>
       <figcaption>Das Fenster sagt wann, nicht was.</figcaption>
     </figure>
-    <p><strong>Kurz gesagt:</strong> Ein Intune-Wartungsfenster bestimmt, wann Windows Update-Aktionen starten darf. Es bestimmt nicht, was installiert wird, und auch nicht, wann es fertig ist. Deadlines, beschleunigte Updates und Benutzer, die selbst auf „Installieren“ klicken, gehen weiterhin vor. Für Kiosk- und Spezialgeräte ist das ein echter Gewinn, für normale Arbeitsplätze bleibe ich bei Deadlines.</p>
+    <p><strong>Kurz gesagt:</strong> Ein Intune-Wartungsfenster bestimmt, wann Windows Update-Aktionen starten darf. Es bestimmt nicht, was installiert wird, und auch nicht, wann es fertig ist. Deadlines, beschleunigte Updates und Benutzer, die selbst auf „Installieren“ klicken, gehen weiterhin vor. Für Kiosk- und Spezialgeräte ist das ein echter Gewinn, für normale Arbeitsplätze bleibe ich bei Deadlines. Ob es in der Praxis so klappt wie erhofft, zeigt mein Testtenant in den nächsten Tagen.</p>
 
     <h2>Was Microsoft mit den Wartungsfenstern gebaut hat</h2>
     <p>Das Wartungsfenster ist eine Windows-11-Funktion, die Microsoft im <a href="https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/maintenance-windows-for-cloud-managed-systems/4508203" rel="noopener" target="_blank">Windows IT Pro Blog</a> beschreibt. Intune bietet seit 2611 eine eigene Oberfläche dafür an, laut <a href="https://techcommunity.microsoft.com/blog/microsoftintuneblog/what%E2%80%99s-new-in-microsoft-intune-%E2%80%93-december/4537398" rel="noopener" target="_blank">Intune-Blog vom Dezember</a> jetzt allgemein verfügbar: <em>Devices &gt; Manage devices &gt; Maintenance windows &gt; Create profile</em>.</p>
@@ -191,22 +191,15 @@
     <p>Das war für mich der wichtigste Punkt beim Lesen der Doku. Was ein Gerät überhaupt angeboten bekommt, entscheiden weiterhin Update-Ringe, Feature- und Qualitätsrichtlinien, Treiberrichtlinien und deren Rückstellungen. Das Fenster sagt nur, wann daraus eine Aktion werden darf.</p>
     <p>Daraus folgt eine Falle: Ist ein Update zum Zeitpunkt des Fensters noch zurückgestellt, passiert im Fenster nichts. Mit sieben Tagen Rückstellung und einem Fenster am Samstag kommt das Patchday-Update vom Dienstag erst am übernächsten Samstag dran. Wer das nicht mitrechnet, wundert sich über „vergessene“ Geräte.</p>
 
-    <h2>So habe ich die Wartungsfenster getestet</h2>
-    <p>Mein Aufbau im Testtenant:</p>
+    <h2>Mein Wartungsfenster im Testtenant</h2>
+    <p>Das Profil ist in meinem Testtenant eingerichtet und einer Pilotgruppe zugewiesen. Jetzt kommt der spannende Teil: abwarten, was die Geräte daraus machen. Darauf achte ich in den nächsten Tagen:</p>
     <ul>
-    <li>Zwei Geräte mit Windows 11 <strong>[VERSION UND BUILD]</strong> in einer Pilotgruppe</li>
-    <li>Update-Ring ohne Rückstellung und mit <strong>[X]</strong> Tagen Deadline, damit das Fenster eine Chance hat</li>
-    <li>Wartungsfenster mit „Install and restart“, täglich ab <strong>[UHRZEIT]</strong> für zwei Stunden</li>
-    <li>Gerät A blieb an, Gerät B war zur Fensterzeit ausgeschaltet</li>
+    <li><strong>Startzeit:</strong> Beginnen Download, Installation und Neustart wirklich erst im Fenster?</li>
+    <li><strong>Fensterende:</strong> Läuft eine begonnene Installation über das Ende hinaus, und startet Windows kurz vor Schluss wirklich keinen Neustart mehr?</li>
+    <li><strong>Verpasstes Fenster:</strong> Was macht ein Gerät, das zur Fensterzeit ausgeschaltet war?</li>
+    <li><strong>Gegenprobe:</strong> Kann ich außerhalb des Fensters weiterhin selbst auf „Nach Updates suchen“ klicken und installieren?</li>
     </ul>
-    <p>Geprüft habe ich die Uhrzeiten im Updateverlauf, in der Ereignisanzeige (WindowsUpdateClient) und im Intune-Bericht.</p>
-
-    <h2>Was herauskam</h2>
-    <p><strong>[ERGEBNIS GERÄT A: Wann wurde heruntergeladen, installiert, neu gestartet? Lief etwas über das Fensterende hinaus?]</strong></p>
-    <p><strong>[ERGEBNIS GERÄT B: Hat es am nächsten Morgen sofort installiert oder auf das nächste Fenster gewartet?]</strong></p>
-    <p><strong>[ERGEBNIS GEGENPROBE: manuell „Nach Updates suchen“ außerhalb des Fensters]</strong></p>
-    <p><strong>[ERGEBNIS LAUFZEIT: Wie lange vom Erstellen des Profils bis es am Gerät ankam?]</strong></p>
-    <p><strong>[WAS NICHT GING ODER ÜBERRASCHT HAT]</strong></p>
+    <p>Die Uhrzeiten prüfe ich im Updateverlauf und in der Ereignisanzeige (WindowsUpdateClient), denn der Intune-Bericht verrät dazu wenig, dazu gleich mehr. Wir sind mal gespannt, ob es jetzt so klappt wie erhofft. Die Ergebnisse trage ich hier nach.</p>
 
     <h2>Deadlines gewinnen immer</h2>
     <p>Ein Wartungsfenster ist kein Schutzschild. Läuft die Deadline samt Gnadenfrist ab, installiert und startet Windows neu, egal ob gerade ein Fenster offen ist. Dasselbe gilt für beschleunigte Qualitätsupdates und für alles, was ein Benutzer selbst anstößt. Microsoft sagt außerdem klar: Was im Fenster beginnt, läuft bis zum Ende, auch über das Fensterende hinaus. Nur einen Neustart kurz vor Schluss startet Windows nicht mehr.</p>
@@ -214,8 +207,7 @@
 
     <h2>Wartungsfenster und Windows Autopatch</h2>
     <p>Autopatch legt pro Ring eigene Richtlinien an, das Wartungsfenster ist eine zusätzliche Richtlinie daneben. Das beißt sich nicht, aber die empfohlenen Autopatch-Deadlines sind kurz: im Testring sofort, im letzten Ring nach wenigen Tagen. Ein wöchentliches Fenster wird da oft überholt. Bei Autopatch-Geräten würde ich deshalb mit „Restart only“ anfangen und nur den Neustart in die Nacht legen.</p>
-    <p><strong>[EIGENE AUTOPATCH-ERFAHRUNG ODER „Mit Autopatch habe ich das noch nicht getestet.“]</strong></p>
-
+    <p>Mit Autopatch habe ich das selbst noch nicht getestet, das ist bisher nur meine Einschätzung aus der Doku.</p>
     <h2>Intune sagt euch nicht, ob es geklappt hat</h2>
     <p>Der Profilstatus in Intune zeigt nur, ob die Einstellung beim Gerät angekommen ist. Ob ein Update wirklich im Fenster lief, steht dort nicht. Dafür braucht ihr den Updateverlauf am Gerät, die Windows-Update-Berichte oder ein eigenes Reporting. Und wenn ein Client gar nicht patcht, hilft vielleicht ein Skript aus meiner <a href="/ClientFixPage/">Client Fix Page</a>.</p>
 
@@ -235,8 +227,8 @@
     <p>Nein. Aktive Stunden schützen die Arbeitszeit des Benutzers. Das Fenster legt fest, wann Update-Aktionen starten dürfen. Verpasst ein Gerät das Fenster, springen die aktiven Stunden nicht als Ersatz ein.</p>
 
     <h2>Mein Fazit</h2>
-    <p><strong>[FAZIT IN ZWEI BIS DREI SÄTZEN AUS DEINEM TEST]</strong></p>
-
+    <p>Wartungsfenster sind die Antwort auf eine Frage, die ich schon oft gehört habe: Können diese Geräte nicht einfach nur nachts patchen? Ja, aber nur, wenn Rückstellung, Deadline und Fenster zusammen geplant werden. Sonst gewinnt die Deadline, und das Fenster schaut zu.</p>
+    <p>Mein Profil ist eingerichtet. Wir sind mal gespannt, ob es jetzt so klappt wie erhofft. Sobald die ersten Patches durch sind, ergänze ich hier, was wirklich passiert ist.</p>
     <p><a class="button" href="/windows-update-dashboard/">Zum Update Dashboard</a> <a class="button button-secondary" href="../index.html#blog">Weitere Beiträge</a></p>
   </main>
   <footer class="site-footer">

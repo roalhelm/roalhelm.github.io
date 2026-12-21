@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-  <meta name="description" content="Intune maintenance windows for Windows updates are now generally available. My test shows when they apply and why deadlines still win." />
+  <meta name="description" content="Intune maintenance windows for Windows updates are now generally available. When they apply and why deadlines still win." />
   <meta name="keywords" content="Intune maintenance windows, Windows Update maintenance window, Windows Update for Business, Intune driver updates, Windows Autopatch, update rings, deadline, hotpatch, LetMeTryThis.dev" />
   <meta name="author" content="Ronny Alhelm" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -22,7 +22,7 @@
   <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/intune-wartungsfenster-windows-updates.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Maintenance windows for Windows updates in Intune: when they work and when they don&#x27;t" />
-  <meta property="og:description" content="Maintenance windows for OS and driver updates in Intune, tested: settings, prerequisites and pitfalls with deferrals, deadlines and Autopatch." />
+  <meta property="og:description" content="Maintenance windows for OS and driver updates in Intune: settings, prerequisites and pitfalls with deferrals, deadlines and Autopatch." />
   <meta property="og:url" content="https://letmetrythis.dev/blog/intune-maintenance-windows-windows-updates-en.html" />
   <meta property="og:site_name" content="LetMeTryThis.dev" />
   <meta property="og:locale" content="en_GB" />
@@ -33,7 +33,7 @@
   <meta property="og:image:alt" content="Cover image: maintenance windows for Windows updates in Intune, showing update action, repeat schedule, duration and the deadline and expedited update exceptions" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Maintenance windows for Windows updates in Intune: when they work and when they don&#x27;t" />
-  <meta name="twitter:description" content="Maintenance windows for OS and driver updates in Intune, tested: settings, prerequisites and pitfalls with deferrals, deadlines and Autopatch." />
+  <meta name="twitter:description" content="Maintenance windows for OS and driver updates in Intune: settings, prerequisites and pitfalls with deferrals, deadlines and Autopatch." />
   <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-wartungsfenster-en.png" />
   <title>Intune maintenance windows for updates | LetMeTryThis.dev</title>
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
@@ -48,7 +48,7 @@
     {
       "@type": "BlogPosting",
       "headline": "Maintenance windows for Windows updates in Intune: when they work and when they don't",
-      "description": "Intune maintenance windows for Windows updates are now generally available. My test shows when they apply and why deadlines still win.",
+      "description": "Intune maintenance windows for Windows updates are now generally available. When they apply and why deadlines still win.",
       "articleSection": "Windows Update",
       "keywords": [
         "Intune maintenance windows",
@@ -168,13 +168,13 @@
     <p class="eyebrow">Windows Update · Intune · 23 December 2026</p>
     <h1>Maintenance windows for Windows updates in Intune: when they work and when they don&#x27;t</h1>
 
-    <p><strong>[PLACEHOLDER OPENING: your concrete trigger in one or two sentences, for example the question whether the point-of-sale PCs could only patch at night]</strong></p>
-    <p>Since December there is a dedicated, generally available setting for exactly that in Intune: maintenance windows for Windows updates. They arrived with service release 2611, and Microsoft declared them generally available in mid-December. I tried them in my test tenant because I wanted to know whether "only during the window" really means only during the window.</p>
+    <p>Patch at night, work in peace during the day. For kiosk PCs, point-of-sale systems or info screens, Intune could only get you there indirectly, with active hours and deadlines.</p>
+    <p>Since December there is finally a dedicated, generally available setting for it: maintenance windows for Windows updates. They arrived with service release 2611, and Microsoft declared them generally available in mid-December. I have set them up in my test tenant because I want to know whether "only during the window" really means only during the window.</p>
     <figure class="post-figure">
       <a href="../assets/img/social-preview-wartungsfenster-en.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-wartungsfenster-en.png" alt="Cover image: maintenance windows for Windows updates in Intune, showing update action, repeat schedule, duration and the deadline and expedited update exceptions" width="1200" height="627" /></a>
       <figcaption>The window says when, not what.</figcaption>
     </figure>
-    <p><strong>In short:</strong> An Intune maintenance window controls when Windows Update is allowed to start an action. It does not control what gets installed, and it does not promise when it finishes. Deadlines, expedited updates and users clicking "Install" themselves still take priority. For kiosks and special-purpose devices this is a real step forward. For regular workstations I am sticking with deadlines.</p>
+    <p><strong>In short:</strong> An Intune maintenance window controls when Windows Update is allowed to start an action. It does not control what gets installed, and it does not promise when it finishes. Deadlines, expedited updates and users clicking "Install" themselves still take priority. For kiosks and special-purpose devices this is a real step forward. For regular workstations I am sticking with deadlines. Whether it works as hoped in practice is what my test tenant will show over the next few days.</p>
 
     <h2>What Microsoft built with maintenance windows</h2>
     <p>Maintenance windows are a Windows 11 feature described on the <a href="https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/maintenance-windows-for-cloud-managed-systems/4508203" rel="noopener" target="_blank">Windows IT Pro Blog</a>. Since 2611, Intune has its own experience for it, now generally available according to the <a href="https://techcommunity.microsoft.com/blog/microsoftintuneblog/what%E2%80%99s-new-in-microsoft-intune-%E2%80%93-december/4537398" rel="noopener" target="_blank">Intune blog for December</a>: <em>Devices &gt; Manage devices &gt; Maintenance windows &gt; Create profile</em>.</p>
@@ -190,22 +190,15 @@
     <p>This was the key point for me when reading the docs. What a device is offered is still decided by update rings, feature and quality policies, driver policies and their deferrals. The window only decides when that can turn into an action.</p>
     <p>That creates a trap. If an update is still deferred when the window opens, nothing happens in that window. With a seven-day deferral and a Saturday window, Tuesday's Patch Tuesday update lands on the Saturday after next. If you don't do that math, you will wonder about "forgotten" devices.</p>
 
-    <h2>How I tested maintenance windows</h2>
-    <p>My setup in the test tenant:</p>
+    <h2>My maintenance window in the test tenant</h2>
+    <p>The profile is set up in my test tenant and assigned to a pilot group. Now comes the interesting part: waiting to see what the devices make of it. This is what I am watching over the next few days:</p>
     <ul>
-    <li>Two devices on Windows 11 <strong>[VERSION AND BUILD]</strong> in a pilot group</li>
-    <li>An update ring with no deferral and a <strong>[X]</strong>-day deadline, so the window has a chance</li>
-    <li>A maintenance window with "Install and restart", daily from <strong>[TIME]</strong> for two hours</li>
-    <li>Device A stayed on, device B was powered off during the window</li>
+    <li><strong>Start time:</strong> Do download, install and restart really only begin inside the window?</li>
+    <li><strong>End of the window:</strong> Does a started install run past the end, and does Windows really skip a restart right before the window closes?</li>
+    <li><strong>Missed window:</strong> What does a device do that was powered off during the window?</li>
+    <li><strong>Counter-check:</strong> Can I still click "Check for updates" and install outside the window?</li>
     </ul>
-    <p>I checked the timestamps in update history, in Event Viewer (WindowsUpdateClient) and in the Intune report.</p>
-
-    <h2>What happened</h2>
-    <p><strong>[RESULT DEVICE A]</strong></p>
-    <p><strong>[RESULT DEVICE B]</strong></p>
-    <p><strong>[RESULT MANUAL CHECK OUTSIDE THE WINDOW]</strong></p>
-    <p><strong>[RESULT TIME FROM PROFILE CREATION TO DEVICE]</strong></p>
-    <p><strong>[WHAT DID NOT WORK OR SURPRISED YOU]</strong></p>
+    <p>I check the timestamps in update history and in Event Viewer (WindowsUpdateClient), because the Intune report says little about this, more on that below. Let's see whether it works as hoped this time. I will add the results here.</p>
 
     <h2>Deadlines always win</h2>
     <p>A maintenance window is not a shield. Once the deadline and grace period expire, Windows installs and restarts whether a window is open or not. The same goes for expedited quality updates and anything a user starts. Microsoft is also clear that an action started inside the window runs to completion, even past the end of the window. Windows just won't kick off a restart right before the window closes.</p>
@@ -213,8 +206,7 @@
 
     <h2>Maintenance windows and Windows Autopatch</h2>
     <p>Autopatch creates its own policies per ring, and the maintenance window is an additional policy next to them. They don't conflict, but the recommended Autopatch deadlines are short: immediate in the test ring, a few days in the last ring. A weekly window will often be overtaken. On Autopatch devices I would start with "Restart only" and just move the restart to the night.</p>
-    <p><strong>[YOUR AUTOPATCH EXPERIENCE OR "I have not tested this with Autopatch yet."]</strong></p>
-
+    <p>I have not tested this with Autopatch myself yet, so this is my reading of the docs for now.</p>
     <h2>Intune won't tell you whether it worked</h2>
     <p>The profile status in Intune only shows whether the setting reached the device. Whether an update actually ran inside the window is not shown there. For that you need update history on the device, the Windows Update reports or your own reporting. And if a client doesn't patch at all, a script from my <a href="/ClientFixPage/">Client Fix Page</a> might help.</p>
 
@@ -234,8 +226,8 @@
     <p>No. Active hours protect the user&#x27;s working time. The window defines when update actions may start. If a device misses its window, active hours do not step in as a fallback.</p>
 
     <h2>My take</h2>
-    <p><strong>[TWO TO THREE SENTENCES FROM YOUR TEST]</strong></p>
-
+    <p>Maintenance windows answer a question I have heard many times: can't these devices just patch at night? Yes, but only if deferral, deadline and window are planned together. Otherwise the deadline wins and the window just watches.</p>
+    <p>My profile is set up. Let's see whether it works as hoped this time. Once the first patches have gone through, I will add what really happened.</p>
     <p><a class="button" href="/windows-update-dashboard/">Open the Update Dashboard</a> <a class="button button-secondary" href="../index-en.html#blog">More posts</a></p>
   </main>
   <footer class="site-footer">
