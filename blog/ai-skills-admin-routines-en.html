@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="What an AI skill is, why it is more reliable than a prompt every time you repeat a task, and how to turn admin routines into skills. With an example." />
+  <meta name="keywords" content="AI skills, Agent Skills, SKILL.md, Claude skills, prompt, admin routines, Intune remediation, working with AI, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="en" />
+  <meta property="article:published_time" content="2027-01-06T07:30:00+01:00" />
+  <meta property="article:modified_time" content="2027-01-06T07:30:00+01:00" />
+  <meta property="article:section" content="AI" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Agent Skills" />
+  <meta property="article:tag" content="Intune" />
+  <meta property="article:tag" content="Automation" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/ai-skills-admin-routines-en.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/ki-skills-admin-routinen.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/ai-skills-admin-routines-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/ki-skills-admin-routinen.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI skills for admin routines: from a good prompt to instructions that work every time" />
+  <meta property="og:description" content="A good prompt works once. A skill works every time. What I learned from my own skills and how I apply that to admin routines." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/ai-skills-admin-routines-en.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-ki-skills-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Cover image: From prompt to playbook, with the folder structure of a skill made of SKILL.md, reference files and scripts" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI skills for admin routines: from a good prompt to instructions that work every time" />
+  <meta name="twitter:description" content="A good prompt works once. A skill works every time. What I learned from my own skills and how I apply that to admin routines." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-ki-skills-en.png" />
+  <title>AI skills for admin routines | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "AI skills for admin routines: from a good prompt to instructions that work every time",
+      "description": "What an AI skill is, why it is more reliable than a prompt every time you repeat a task, and how to turn admin routines into skills. With an example.",
+      "articleSection": "AI",
+      "keywords": [
+        "AI skills",
+        "Agent Skills",
+        "SKILL.md",
+        "Claude skills",
+        "prompt",
+        "admin routines",
+        "Intune remediation",
+        "working with AI"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-ki-skills-en.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about-en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2027-01-06",
+      "dateModified": "2027-01-06",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/ai-skills-admin-routines-en.html"
+      },
+      "citation": "https://agentskills.io/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a prompt and a skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A prompt is a one-off instruction in a chat. A skill is saved instructions with a name and description that the AI loads by itself when a task matches, and it can bring scripts and reference files along."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I use skills?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Claude, in the app settings, and in Claude Code as a folder under ~/.claude/skills. Other AI tools support the open format as well, there is an overview on agentskills.io. Where skills aren't available, the instructions still help as project instructions or as your first prompt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to code to write a skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SKILL.md is plain text with a two-line header. Scripts are optional and only pay off once a step has to run exactly the same way every time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which routine should I start with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The one you are explaining to the AI for the third time this week. Write down the steps, run it and improve it after every run."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index-en.html" aria-label="LetMeTryThis.dev homepage">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <a href="../index-en.html#blog">Blog</a>
+      <a href="../index-en.html#projects">Projects</a>
+      <a href="../index-en.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Check Microsoft endpoint reachability and service status</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Find the right script for an unhealthy Windows client</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>All Windows updates with KB and build, refreshed daily from Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about-en.html">About</a>
+      <a href="ki-skills-admin-routinen.html" hreflang="de">DE</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">AI · Working with AI · 6 January 2027</p>
+    <h1>AI skills for admin routines: from a good prompt to instructions that work every time</h1>
+
+    <p>“Run <code>git fetch</code> first, then create a branch from the current <code>origin/main</code>.” That line sits in my blog skill for a reason. Once, the AI built a post on a local copy that was 21 commits behind, old design and all. Since then I haven't had to say it again.</p>
+    <p>That is the difference between a prompt and an AI skill for me. A good prompt works well once. A skill works just as well every time you repeat the task, because the lessons are written into it. It is how I am kicking off my focus for 2027: working with AI, and going deeper than the usual demo.</p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-ki-skills-en.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-ki-skills-en.png" alt="Cover image: From prompt to playbook, with the folder structure of a skill made of SKILL.md, reference files and scripts" width="1200" height="627" /></a>
+      <figcaption>A skill is a folder, not a magic spell.</figcaption>
+    </figure>
+    <p><strong>In short:</strong> A skill is a folder with an instruction file called SKILL.md and, if needed, scripts and reference files. The AI only loads it when a task matches. So far I use skills for this blog and for our Christmas elf. The patterns behind them fit admin routines just as well: write the steps down, record mistakes once, hand fixed work to scripts and spell out the limits.</p>
+
+    <h2>Why a good prompt is not enough for routines</h2>
+    <p>If you work with AI regularly, you know this: one day you get a really good prompt and the result is spot on. Two weeks later the prompt is buried somewhere in your chat history, you rewrite half of it from memory, and the result is different. Not necessarily worse, just different.</p>
+    <p>For a letter from a Christmas elf, that doesn't matter. For an admin routine, it does. A remediation script that sometimes logs and sometimes doesn't, sometimes uses the exit codes Intune expects and sometimes others, is not a tool. It's a gamble. Routines only work if they run the same way every time.</p>
+
+    <h2>What an AI skill actually is</h2>
+    <p>A skill is surprisingly unspectacular: a folder with a file named <code>SKILL.md</code>. At the top there is a name and a description, below that the instructions in plain text. Scripts, templates and reference files can sit next to it. This is my blog skill:</p>
+    <pre class="code-block"><code>letmetrythis-blog/
+├── SKILL.md              workflow, tone, structure, length
+├── references/
+│   ├── vorlieben.md      things I explicitly asked for
+│   ├── seite-und-seo.md  HTML skeleton, metadata, sitemap
+│   └── linkedin.md       short post in German and English
+└── scripts/
+    ├── titelbild.py      1200 x 627 cover image in the blog design
+    └── check_post.py     checks metadata, language links, images</code></pre>
+    <p>The clever part is when the AI reads what. At startup it only knows the name and description of every skill. When a task matches, it loads the instructions, and the reference files only when it actually needs them. So you can keep plenty of skills around without flooding the context. Anthropic developed the format and released it as an open standard. The specification lives at <a href="https://agentskills.io/" rel="noopener" target="_blank">agentskills.io</a>, and other AI tools understand it too by now.</p>
+
+    <h2>My skills: from Christmas elf to blog</h2>
+    <p>My first skill was the <a href="christmas-elf-ideas-ai-skill-en.html">Christmas elf skill</a>. At its core it is a long prompt with structure: a short interview first, then a story for the whole of Advent, two ideas every evening and fixed rules for harmless pranks. That is why the repo also contains a plain prompt version for ChatGPT, Gemini and Copilot. At home we run a private variant that sends three options by email every morning, reads my reply and keeps the plan up to date in a file.</p>
+    <p>Then came the blog. Every post here consists of German and English text, a cover image, SEO and a LinkedIn post. Same steps, same order, every time. In other words: a routine. It turned into three skills: one for the post, one for LinkedIn and one for the design, so the website, app and graphics all match.</p>
+
+    <h2>Five things that turn a prompt into a playbook</h2>
+    <h3>1. The description decides whether the skill kicks in</h3>
+    <p>The description is not a title, it's a trigger. My blog skill doesn't say “blog skill”. It says when it applies: when I want to write, revise or publish a post, or simply say “turn this into a post”. The clearer the description, the more reliably the AI knows when the skill is needed.</p>
+    <h3>2. Write mistakes down once</h3>
+    <p>The <code>git fetch</code> line is one of those. A skill is the memory for mistakes you don't want to make twice. In admin work we call that a good runbook, except this runbook actually gets read.</p>
+    <h3>3. Hand fixed work to scripts</h3>
+    <p>My cover images are not drawn by a language model going by feel, but by a Python script with fixed sizes, colours and fonts. A second script checks every page for metadata, language links and image sizes. The AI fills in the content, the script makes sure the format is right. If a script can do it reliably, the AI shouldn't have to roll the dice every time.</p>
+    <h3>4. Collect preferences instead of repeating them</h3>
+    <p>Next to the instructions there is a file called <code>vorlieben.md</code> (German for preferences). It lists, with dates, what I explicitly asked for once. For example, that a section about how this website is built had to go, because it had no place in that post. The skill is told to add new wishes like that to the file. So I only have to say things once.</p>
+    <h3>5. Write the limits in</h3>
+    <p>No made-up numbers or test results, no customer names or tenant IDs, nothing gets published until I say so. Those are the rules I'd give any new colleague on day one. In a skill they are written down before something goes wrong, not after.</p>
+
+    <h2>Skills for admin routines: where I'd start</h2>
+    <p>So far my skills cover the blog and family life. But the patterns fit exactly what we do as endpoint admins every week. These are the candidates I'm looking at next:</p>
+    <ul>
+    <li><strong>Building remediation packages:</strong> detection and remediation script in your own style, with logging and the exit codes Intune expects.</li>
+    <li><strong>Patch Tuesday check:</strong> what's new, which known issues exist, what that means for your own update rings.</li>
+    <li><strong>“Device not compliant” tickets:</strong> always check things in the same order instead of starting somewhere different each time.</li>
+    </ul>
+    <p>For the first one, this is how I would start. It's an example and a starting point, not something I run in production yet:</p>
+    <pre class="code-block"><code>---
+name: intune-remediation
+description: Use when writing or reviewing an Intune remediation
+  (detection and remediation script) for Windows devices.
+---
+
+# Create an Intune remediation
+
+## Steps
+1. Clarify what should be detected and fixed, and which context the
+   script runs in (SYSTEM or the signed-in user).
+2. Detection script: read only, change nothing. Exit 0 = fine,
+   exit 1 = remediation needed. Print one short line that is
+   readable in the Intune report.
+3. Remediation script: safe to run any number of times.
+4. Check both scripts for syntax and say openly what has not run
+   on a real device.
+
+## Limits
+- No tenant IDs, customer names or passwords in scripts.
+- Never start anything from folders that users can write to.</code></pre>
+    <p>That last rule comes straight from my <a href="security-audit-github-repos-cloudflare-skill-en.html">security audit</a>, where exactly that kind of issue turned up. A skill says how something is done. Where the AI gets its knowledge and data from is a different question, and that's what MCP servers are for. For PowerShell, for example, I use a script library as an MCP server that shows the AI style rules and similar scripts first. What MCP is, I'll explain in one of the next posts.</p>
+
+    <h2>Where skills hit their limits</h2>
+    <ul>
+    <li><strong>More reliable, not infallible:</strong> a skill reduces variation, it doesn't replace reviewing. Especially for scripts that run as SYSTEM.</li>
+    <li><strong>Skills run code:</strong> read other people's skills before using them, like any other script from the internet.</li>
+    <li><strong>No secrets:</strong> a skill is a text file you'll want to share. Passwords, keys and customer data don't belong in it.</li>
+    <li><strong>Skills grow:</strong> my blog skill is now a good 7 KB of instructions. Beyond that, details belong in reference files that only load when needed.</li>
+    </ul>
+
+    <h2>Frequently asked questions about AI skills</h2>
+    <h3>What is the difference between a prompt and a skill?</h3>
+    <p>A prompt is a one-off instruction in a chat. A skill is saved instructions with a name and description that the AI loads by itself when a task matches, and it can bring scripts and reference files along.</p>
+    <h3>Where can I use skills?</h3>
+    <p>In Claude, in the app settings, and in Claude Code as a folder under ~/.claude/skills. Other AI tools support the open format as well, there is an overview on agentskills.io. Where skills aren't available, the instructions still help as project instructions or as your first prompt.</p>
+    <h3>Do I need to code to write a skill?</h3>
+    <p>No. SKILL.md is plain text with a two-line header. Scripts are optional and only pay off once a step has to run exactly the same way every time.</p>
+    <h3>Which routine should I start with?</h3>
+    <p>The one you are explaining to the AI for the third time this week. Write down the steps, run it and improve it after every run.</p>
+
+    <h2>My take</h2>
+    <p>My path went from a fun Advent project to the blog, and now to admin routines. The biggest win is not that the AI gets faster. It's that I only have to explain things once.</p>
+    <p>Pick the one routine that annoys you most and turn it into a skill. It doesn't have to be perfect. It just has to work first.</p>
+    <p><a class="button" href="https://github.com/roalhelm/weihnachtswichtel-skill" rel="noopener" target="_blank">See a finished skill on GitHub</a> <a class="button button-secondary" href="../index-en.html#blog">More posts</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum-en.html">Imprint</a>
+      •
+      <a href="../datenschutz-en.html">Privacy</a>
+      •
+      <a href="../apps/hermescontrol-support-en.html">App support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>
