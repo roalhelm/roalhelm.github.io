@@ -160,7 +160,7 @@
       <a href="../assets/img/social-preview-ki-skills-en.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-ki-skills-en.png" alt="Cover image: From prompt to playbook, with the folder structure of a skill made of SKILL.md, reference files and scripts" width="1200" height="627" /></a>
       <figcaption>A skill is a folder, not a magic spell.</figcaption>
     </figure>
-    <p><strong>In short:</strong> A skill is a folder with an instruction file called SKILL.md and, if needed, scripts and reference files. The AI only loads it when a task matches. So far I use skills for this blog and for our Christmas elf. The patterns behind them fit admin routines just as well: write the steps down, record mistakes once, hand fixed work to scripts and spell out the limits.</p>
+    <p><strong>In short:</strong> A skill is a folder with an instruction file called SKILL.md and, if needed, scripts and reference files. The AI only loads it when a task matches. I use skills at work for scripts and security checks, and at home for this blog. The patterns behind them are the same everywhere: write the steps down, record mistakes once, hand fixed work to scripts and spell out the limits.</p>
 
     <h2>Why a good prompt is not enough for routines</h2>
     <p>If you work with AI regularly, you know this: one day you get a really good prompt and the result is spot on. Two weeks later the prompt is buried somewhere in your chat history, you rewrite half of it from memory, and the result is different. Not necessarily worse, just different.</p>
@@ -179,9 +179,10 @@
     └── check_post.py     checks metadata, language links, images</code></pre>
     <p>The clever part is when the AI reads what. At startup it only knows the name and description of every skill. When a task matches, it loads the instructions, and the reference files only when it actually needs them. So you can keep plenty of skills around without flooding the context. Anthropic developed the format and released it as an open standard. The specification lives at <a href="https://agentskills.io/" rel="noopener" target="_blank">agentskills.io</a>, and other AI tools understand it too by now.</p>
 
-    <h2>My skills: from Christmas elf to blog</h2>
-    <p>My first skill was the <a href="christmas-elf-ideas-ai-skill-en.html">Christmas elf skill</a>. At its core it is a long prompt with structure: a short interview first, then a story for the whole of Advent, two ideas every evening and fixed rules for harmless pranks. That is why the repo also contains a plain prompt version for ChatGPT, Gemini and Copilot. At home we run a private variant that sends three options by email every morning, reads my reply and keeps the plan up to date in a file.</p>
-    <p>Then came the blog. Every post here consists of German and English text, a cover image, SEO and a LinkedIn post. Same steps, same order, every time. In other words: a routine. It turned into three skills: one for the post, one for LinkedIn and one for the design, so the website, app and graphics all match.</p>
+    <h2>My skills: from script tests to the blog</h2>
+    <p>At work I now run a few skills. One tests scripts before they go anywhere. Then there is Cloudflare's security audit skill, which I also used to <a href="security-audit-github-repos-cloudflare-skill-en.html">audit all my GitHub repos</a>, and the IntuneAutomation skill, which shows the AI style rules and similar scripts from a library before it writes new PowerShell.</p>
+    <p>At home, the blog came along. Every post here consists of German and English text, a cover image, SEO and a LinkedIn post. Same steps, same order, every time. In other words: a routine. It turned into three skills: one for the post, one for LinkedIn and one for the design, so the website, app and graphics all match.</p>
+    <p>And yes, my very first skill was a <a href="christmas-elf-ideas-ai-skill-en.html">Christmas elf</a>. It plans a prank for our son every evening in Advent. Not exactly serious admin work, but that is where I learned how much structure good instructions need.</p>
 
     <h2>Five things that turn a prompt into a playbook</h2>
     <h3>1. The description decides whether the skill kicks in</h3>
@@ -195,14 +196,8 @@
     <h3>5. Write the limits in</h3>
     <p>No made-up numbers or test results, no customer names or tenant IDs, nothing gets published until I say so. Those are the rules I'd give any new colleague on day one. In a skill they are written down before something goes wrong, not after.</p>
 
-    <h2>Skills for admin routines: where I'd start</h2>
-    <p>So far my skills cover the blog and family life. But the patterns fit exactly what we do as endpoint admins every week. These are the candidates I'm looking at next:</p>
-    <ul>
-    <li><strong>Building remediation packages:</strong> detection and remediation script in your own style, with logging and the exit codes Intune expects.</li>
-    <li><strong>Patch Tuesday check:</strong> what's new, which known issues exist, what that means for your own update rings.</li>
-    <li><strong>“Device not compliant” tickets:</strong> always check things in the same order instead of starting somewhere different each time.</li>
-    </ul>
-    <p>For the first one, this is how I would start. It's an example and a starting point, not something I run in production yet:</p>
+    <h2>What a skill for an admin routine looks like</h2>
+    <p>To show how small a skill can start, here is a simplified example for Intune remediations. It is a trimmed-down template to take away, not a one-to-one copy of one of my skills:</p>
     <pre class="code-block"><code>---
 name: intune-remediation
 description: Use when writing or reviewing an Intune remediation
@@ -224,7 +219,8 @@ description: Use when writing or reviewing an Intune remediation
 ## Limits
 - No tenant IDs, customer names or passwords in scripts.
 - Never start anything from folders that users can write to.</code></pre>
-    <p>That last rule comes straight from my <a href="security-audit-github-repos-cloudflare-skill-en.html">security audit</a>, where exactly that kind of issue turned up. A skill says how something is done. Where the AI gets its knowledge and data from is a different question, and that's what MCP servers are for. For PowerShell, for example, I use a script library as an MCP server that shows the AI style rules and similar scripts first. What MCP is, I'll explain in one of the next posts.</p>
+    <p>That last rule comes straight from my security audit, where exactly that kind of issue turned up. A skill says how something is done. Where the AI gets its knowledge and data from is a different question, and that's what MCP servers are for. What MCP is, I'll explain in one of the next posts.</p>
+    <p>Next I'm building a skill for corporate design: documents, presentations and the like should come out in the right colours, fonts and templates straight away, instead of me fixing every slide afterwards. I'll tell you how it goes once it's done.</p>
 
     <h2>Where skills hit their limits</h2>
     <ul>
@@ -245,7 +241,7 @@ description: Use when writing or reviewing an Intune remediation
     <p>The one you are explaining to the AI for the third time this week. Write down the steps, run it and improve it after every run.</p>
 
     <h2>My take</h2>
-    <p>My path went from a fun Advent project to the blog, and now to admin routines. The biggest win is not that the AI gets faster. It's that I only have to explain things once.</p>
+    <p>Script tests, security checks, blog posts and soon corporate design: whatever keeps coming back gets a skill. The biggest win is not that the AI gets faster. It's that I only have to explain things once.</p>
     <p>Pick the one routine that annoys you most and turn it into a skill. It doesn't have to be perfect. It just has to work first.</p>
     <p><a class="button" href="https://github.com/roalhelm/weihnachtswichtel-skill" rel="noopener" target="_blank">See a finished skill on GitHub</a> <a class="button button-secondary" href="../index-en.html#blog">More posts</a></p>
   </main>

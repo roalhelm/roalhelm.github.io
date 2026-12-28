@@ -160,7 +160,7 @@
       <a href="../assets/img/social-preview-ki-skills.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-ki-skills.png" alt="Titelbild: Vom Prompt zur Anleitung, mit der Ordnerstruktur eines Skills aus SKILL.md, Nachschlagedateien und Skripten" width="1200" height="627" /></a>
       <figcaption>Ein Skill ist ein Ordner, kein Zauberspruch.</figcaption>
     </figure>
-    <p><strong>Kurz gesagt:</strong> Ein Skill ist ein Ordner mit einer Anleitung namens SKILL.md und bei Bedarf Skripten und Nachschlagedateien. Die KI lädt ihn erst, wenn eine Aufgabe dazu passt. Ich nutze Skills bisher für meinen Blog und für den Weihnachtswichtel. Die Muster dahinter passen genauso auf Admin-Routinen: Schritte festhalten, Fehler einmal aufschreiben, feste Arbeit an Skripte geben und Grenzen klar benennen.</p>
+    <p><strong>Kurz gesagt:</strong> Ein Skill ist ein Ordner mit einer Anleitung namens SKILL.md und bei Bedarf Skripten und Nachschlagedateien. Die KI lädt ihn erst, wenn eine Aufgabe dazu passt. Ich nutze Skills im Job für Skripte und Security-Prüfungen und privat für diesen Blog. Die Muster dahinter sind überall dieselben: Schritte festhalten, Fehler einmal aufschreiben, feste Arbeit an Skripte geben und Grenzen klar benennen.</p>
 
     <h2>Warum ein guter Prompt für Routinen nicht reicht</h2>
     <p>Wer regelmäßig mit KI arbeitet, kennt das: Einmal gelingt ein richtig guter Prompt, das Ergebnis passt. Zwei Wochen später liegt der Prompt irgendwo im Chatverlauf, man schreibt ihn halb aus dem Kopf neu, und das Ergebnis ist anders. Nicht unbedingt schlechter, aber anders.</p>
@@ -179,9 +179,10 @@
     └── check_post.py     prüft Meta-Daten, Sprachverweise, Bilder</code></pre>
     <p>Der Trick ist, wann die KI was liest. Beim Start kennt sie nur Name und Beschreibung aller Skills. Passt eine Aufgabe dazu, lädt sie die Anleitung, und die Nachschlagedateien erst, wenn sie sie wirklich braucht. Man kann also viele Skills bereithalten, ohne den Kontext vollzustopfen. Das Format hat Anthropic entwickelt und als offenen Standard veröffentlicht. Die Spezifikation steht auf <a href="https://agentskills.io/" rel="noopener" target="_blank">agentskills.io</a>, und inzwischen verstehen es auch andere KI-Werkzeuge.</p>
 
-    <h2>Meine Skills: vom Wichtel zum Blog</h2>
-    <p>Mein erster Skill war der <a href="weihnachtswichtel-ideen-ki-skill.html">Weihnachtswichtel-Skill</a>. Im Kern ist er ein ausführlicher Prompt mit Struktur: erst ein kurzes Interview, dann eine Geschichte über die ganze Adventszeit, jeden Abend zwei Ideen und feste Regeln für harmlose Streiche. Deshalb liegt im Repo auch eine reine Prompt-Fassung für ChatGPT, Gemini und Copilot. Für uns zu Hause gibt es davon eine private Variante, die morgens per Mail drei Optionen schickt, meine Antwort liest und den Plan in einer Datei fortschreibt.</p>
-    <p>Danach kam der Blog. Jeder Beitrag hier besteht aus deutschem und englischem Text, Titelbild, SEO und einem LinkedIn-Post. Das sind jedes Mal dieselben Handgriffe in derselben Reihenfolge, also genau das, was eine Routine ausmacht. Daraus sind drei Skills geworden: einer für den Beitrag, einer für LinkedIn und einer für das Design, damit Webseite, App und Grafiken zusammenpassen.</p>
+    <h2>Meine Skills: vom Skripttest bis zum Blog</h2>
+    <p>Im Job habe ich inzwischen ein paar Skills im Einsatz. Einer testet Skripte, bevor sie irgendwo hingehen. Dazu kommen der Security-Audit-Skill von Cloudflare, mit dem ich auch <a href="security-audit-github-repos-cloudflare-skill.html">alle meine GitHub-Repos geprüft</a> habe, und der IntuneAutomation-Skill, der der KI Stilregeln und ähnliche Skripte aus einer Bibliothek zeigt, bevor sie neues PowerShell schreibt.</p>
+    <p>Privat kam der Blog dazu. Jeder Beitrag hier besteht aus deutschem und englischem Text, Titelbild, SEO und einem LinkedIn-Post. Das sind jedes Mal dieselben Handgriffe in derselben Reihenfolge, also genau das, was eine Routine ausmacht. Daraus sind drei Skills geworden: einer für den Beitrag, einer für LinkedIn und einer für das Design, damit Webseite, App und Grafiken zusammenpassen.</p>
+    <p>Und ja, mein allererster Skill war ein <a href="weihnachtswichtel-ideen-ki-skill.html">Weihnachtswichtel</a>. Der plant im Advent jeden Abend einen Streich für unseren Sohn. Ernsthafte Admin-Arbeit ist das nicht, aber genau dort habe ich gelernt, wie viel Struktur eine gute Anleitung braucht.</p>
 
     <h2>Fünf Dinge, die aus einem Prompt eine Anleitung machen</h2>
     <h3>1. Die Beschreibung entscheidet, ob der Skill greift</h3>
@@ -195,14 +196,8 @@
     <h3>5. Grenzen hineinschreiben</h3>
     <p>Keine erfundenen Zahlen oder Testergebnisse, keine Kundennamen oder Tenant-IDs, nichts veröffentlichen, bevor ich es sage. Das sind die Regeln, die ich auch jedem neuen Kollegen am ersten Tag sagen würde. Im Skill stehen sie, bevor etwas schiefgeht, und nicht erst danach.</p>
 
-    <h2>Skills für Admin-Routinen: so würde ich anfangen</h2>
-    <p>Bisher sind meine Skills Blog und Familie. Die Muster passen aber genau auf das, was wir als Endpoint-Admins jede Woche tun. Diese Kandidaten schaue ich mir als Nächstes an:</p>
-    <ul>
-    <li><strong>Remediation-Pakete bauen:</strong> Erkennungs- und Behebungsskript im eigenen Stil, mit Logging und den Exit-Codes, die Intune erwartet.</li>
-    <li><strong>Patchday-Check:</strong> Was ist neu, welche bekannten Probleme gibt es, was heißt das für die eigenen Update-Ringe.</li>
-    <li><strong>Ticket „Gerät nicht konform“:</strong> immer in derselben Reihenfolge prüfen, statt jedes Mal woanders anzufangen.</li>
-    </ul>
-    <p>Für das erste würde ich so starten. Das ist ein Beispiel als Ausgangspunkt, noch nicht im Einsatz:</p>
+    <h2>So sieht ein Skill für eine Admin-Routine aus</h2>
+    <p>Wie klein so ein Skill anfangen kann, zeigt ein vereinfachtes Beispiel für Intune-Remediations. Es ist eine gekürzte Vorlage zum Mitnehmen, nicht eins zu eins einer meiner Skills:</p>
     <pre class="code-block"><code>---
 name: intune-remediation
 description: Use when writing or reviewing an Intune remediation
@@ -224,7 +219,8 @@ description: Use when writing or reviewing an Intune remediation
 ## Grenzen
 - Keine Tenant-IDs, Kundennamen oder Kennwörter in Skripten.
 - Nichts aus Ordnern starten, in die Benutzer schreiben können.</code></pre>
-    <p>Die letzte Regel kommt übrigens direkt aus meinem <a href="security-audit-github-repos-cloudflare-skill.html">Security-Audit</a>, wo genau so ein Fall aufgefallen ist. Ein Skill sagt, wie etwas gemacht wird. Woher die KI Wissen und Daten bekommt, ist eine andere Frage, dafür gibt es MCP-Server. Bei PowerShell nutze ich zum Beispiel eine Skriptbibliothek als MCP-Server, die der KI vorher Stilregeln und ähnliche Skripte zeigt. Was MCP ist, erkläre ich in einem der nächsten Beiträge.</p>
+    <p>Die letzte Regel kommt übrigens direkt aus meinem Security-Audit, wo genau so ein Fall aufgefallen ist. Ein Skill sagt, wie etwas gemacht wird. Woher die KI Wissen und Daten bekommt, ist eine andere Frage, dafür gibt es MCP-Server. Was MCP ist, erkläre ich in einem der nächsten Beiträge.</p>
+    <p>Als Nächstes baue ich einen Skill für Corporate Design: Dokumente, Präsentationen und Co. sollen direkt in den richtigen Farben, Schriften und Vorlagen herauskommen, statt dass ich hinterher jede Folie nachziehe. Wie das läuft, erzähle ich, wenn er fertig ist.</p>
 
     <h2>Wo Skills an Grenzen stoßen</h2>
     <ul>
@@ -245,7 +241,7 @@ description: Use when writing or reviewing an Intune remediation
     <p>Mit der Aufgabe, die ihr der KI diese Woche zum dritten Mal erklärt. Schritte aufschreiben, laufen lassen und nach jedem Lauf nachbessern.</p>
 
     <h2>Mein Fazit</h2>
-    <p>Mein Weg war: erst ein Spaßprojekt für den Advent, dann der Blog, jetzt die Admin-Routinen. Der größte Gewinn ist nicht, dass die KI schneller wird. Es ist, dass ich ihr Dinge nur noch einmal erklären muss.</p>
+    <p>Skripttests, Security-Prüfungen, Blogbeiträge und bald Corporate Design: Was davon wiederkehrt, bekommt bei mir einen Skill. Der größte Gewinn ist nicht, dass die KI schneller wird. Es ist, dass ich ihr Dinge nur noch einmal erklären muss.</p>
     <p>Nehmt euch die eine Routine vor, die euch am meisten nervt, und macht einen Skill daraus. Es muss nicht perfekt sein. Es muss erstmal funktionieren.</p>
     <p><a class="button" href="https://github.com/roalhelm/weihnachtswichtel-skill" rel="noopener" target="_blank">Einen fertigen Skill auf GitHub ansehen</a> <a class="button button-secondary" href="../index.html#blog">Weitere Beiträge</a></p>
   </main>
