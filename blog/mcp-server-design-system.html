@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="Design-Tokens per MCP bereitstellen: ein kleiner Server liefert Farben und Regeln, prüft Kontraste nach WCAG und findet feste Farbwerte im CSS. Mit Code." />
+  <meta name="keywords" content="MCP Server Design System, Design Tokens MCP, Model Context Protocol, KI Corporate Design, WCAG Kontrast, Designvorlage, Claude, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="de" />
+  <meta property="article:published_time" content="2027-02-10T07:30:00+01:00" />
+  <meta property="article:modified_time" content="2027-02-10T07:30:00+01:00" />
+  <meta property="article:section" content="KI" />
+  <meta property="article:tag" content="MCP" />
+  <meta property="article:tag" content="Design-System" />
+  <meta property="article:tag" content="KI" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/mcp-server-design-system.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/mcp-server-design-system.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/mcp-server-design-system-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/mcp-server-design-system.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Ein MCP-Server für ein Design-System: wie KI Markenregeln einhält" />
+  <meta property="og:description" content="Wie eine KI Markenregeln einhält, statt Farben zu raten: ein MCP-Server für meine Designvorlage mit Tokens, Kontrastprüfung und CSS-Check. Mit Code zum Download." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/mcp-server-design-system.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-design-mcp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Titelbild: Ein MCP-Server für ein Design-System, mit einer Kontrastprüfung und einem CSS-Check als Beispiel" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ein MCP-Server für ein Design-System: wie KI Markenregeln einhält" />
+  <meta name="twitter:description" content="Wie eine KI Markenregeln einhält, statt Farben zu raten: ein MCP-Server für meine Designvorlage mit Tokens, Kontrastprüfung und CSS-Check. Mit Code zum Download." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-design-mcp.png" />
+  <title>MCP-Server für ein Design-System | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Ein MCP-Server für ein Design-System: wie KI Markenregeln einhält",
+      "description": "Design-Tokens per MCP bereitstellen: ein kleiner Server liefert Farben und Regeln, prüft Kontraste nach WCAG und findet feste Farbwerte im CSS. Mit Code.",
+      "articleSection": "KI",
+      "keywords": [
+        "MCP Server Design System",
+        "Design Tokens MCP",
+        "Model Context Protocol",
+        "KI Corporate Design",
+        "WCAG Kontrast",
+        "Designvorlage",
+        "Claude"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-design-mcp.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2027-02-10",
+      "dateModified": "2027-02-10",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/mcp-server-design-system.html"
+      },
+      "inLanguage": "de"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was sind Design-Tokens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Design-Tokens sind benannte Werte für Farben, Schriften, Abstände und Radien, zum Beispiel --primary oder --space-4. Komponenten nutzen nur diese Namen, nie feste Werte. So lässt sich ein Design an einer Stelle ändern."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Brauche ich für mein Design-System einen MCP-Server oder reicht ein Skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein Skill reicht, solange sich die Werte selten ändern und nichts gerechnet werden muss. Ein MCP-Server lohnt sich, wenn die Werte aus einer Datei kommen, die sich ändert, oder wenn etwas geprüft werden soll, etwa Kontraste. Beides zusammen funktioniert am besten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Funktioniert der Server auch mit meinem eigenen Design-System?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, solange es als CSS-Variablen vorliegt. Setzt DESIGN_DIR auf einen Ordner mit tokens.css und STYLEGUIDE.md. Varianten erkennt der Server über data-theme=\"light\" und data-brand=\"app\", andere Strukturen müsstet ihr im Parser ergänzen."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="LetMeTryThis.dev Startseite">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Hauptnavigation">
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#projects">Projekte</a>
+      <a href="../index.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Erreichbarkeit der Microsoft-Endpunkte und den Service-Status prüfen</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Das passende Script für einen ungesunden Windows-Client finden</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>Alle Windows-Updates mit KB und Build, täglich frisch von Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about.html">About</a>
+      <a href="mcp-server-design-system-en.html" hreflang="en">EN</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">MCP · Design · 10. Februar 2027</p>
+    <h1>Ein MCP-Server für ein Design-System: wie KI Markenregeln einhält</h1>
+
+    <p>Bittet eine KI um einen weißen Button-Text auf Cyan, bekommt ihr einen weißen Button-Text auf Cyan. Er sieht frisch aus und ist kaum lesbar. In meiner Designvorlage steht dafür eine klare Regel: Text auf der Primärfarbe ist <code>--on-primary</code>, ein sehr dunkles Blau. Die KI muss diese Regel aber erst einmal kennen.</p>
+    <p>Für meine Seiten und Grafiken nutze ich dafür bisher einen Skill. Heute zeige ich den nächsten Schritt: einen MCP-Server, der die Designvorlage selbst bereitstellt. Nach dem <a href="intune-mcp-server-nur-lesend.html">Intune-Server von letzter Woche</a> also ein MCP-Server, der gar nichts mit Admin-Daten zu tun hat.</p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-design-mcp.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-design-mcp.png" alt="Titelbild: Ein MCP-Server für ein Design-System, mit einer Kontrastprüfung und einem CSS-Check als Beispiel" width="1200" height="627" /></a>
+      <figcaption>Die KI rät nicht, sie fragt nach und rechnet nach.</figcaption>
+    </figure>
+    <p><strong>Kurz gesagt:</strong> Ein Design-System lässt sich gut als MCP-Server bereitstellen. Meiner liefert die Tokens meiner letmetrythis-Designvorlage, prüft Kontraste nach WCAG und findet feste Farbwerte im CSS. Die Werte liest er bei jedem Aufruf frisch aus <code>tokens.css</code>, eine Änderung gilt also sofort. Ein Skill sagt der KI, wie sie gestalten soll, der Server liefert die Werte und prüft das Ergebnis.</p>
+
+    <h2>Warum ein Skill allein nicht reicht</h2>
+    <p>Ein Skill ist Text. Er kann sagen „nutze die Tokens“ und auch die wichtigsten Werte auflisten. Zwei Dinge kann er aber nicht gut: Er weiß nicht, ob sich <code>tokens.css</code> seit dem Schreiben geändert hat, und er kann nicht rechnen. Ob Grau auf Hellblau 4,5:1 schafft, schätzt ein Sprachmodell. Ein Tool rechnet es aus.</p>
+    <p>Genau diese Trennung kennt ihr schon aus der <a href="ki-skill-erstellen-anleitung.html">Skill-Anleitung</a>: Ein Skill sagt, wie etwas gemacht wird, ein MCP-Server liefert, womit. Bei einem Design-System heißt das: Der Skill beschreibt Aufbau und Stil, der Server liefert Farben, Abstände und Prüfungen.</p>
+
+    <h2>Drei Tools, zwei Ressourcen</h2>
+    <ul>
+    <li><strong><code>get_tokens</code></strong> liefert Farben, Typografie, Abstände, Radien, Schatten oder Bewegung, jeweils für Dunkel oder Hell und für die Blog- oder App-Variante. Verweise wie <code>var(--cyan-400)</code> löst der Server auf, die KI sieht also echte Werte. Die Basis-Palette gibt er nur auf ausdrücklichen Wunsch heraus, denn in Komponenten sollen nur semantische Tokens wie <code>--primary</code> landen.</li>
+    <li><strong><code>check_contrast</code></strong> berechnet den Kontrast zweier Farben nach WCAG, mit Hex-Werten oder Token-Namen.</li>
+    <li><strong><code>check_css</code></strong> sucht feste Hex-Farben in CSS und schlägt das passende Token vor. Gehört eine Farbe gar nicht zur Vorlage, sagt er das auch.</li>
+    </ul>
+    <p>Dazu kommen zwei Ressourcen, der Styleguide und die <code>tokens.css</code> im Original, und ein Prompt <code>design_review</code>, der alles in der richtigen Reihenfolge prüft. Alle Tools lesen nur. Der Server verändert keine Datei.</p>
+
+    <h2>Was die Tools wirklich antworten</h2>
+    <p>Hier drei echte Antworten des Servers aus meinem Test, leicht gekürzt:</p>
+    <pre class="code-block"><code>&gt; check_contrast("#ffffff", "--primary")
+  verhaeltnis  1.81:1
+  AA_text      false
+
+&gt; check_contrast("--on-primary", "--primary")
+  verhaeltnis  10.5:1
+  AA_text      true
+
+&gt; check_css(".btn { background: #22d3ee; color: #ff0000 }")
+  zeile 1  var(--primary) statt #22d3ee
+  zeile 1  #ff0000 gehoert nicht zur Vorlage. Naechster Wert: --red-700</code></pre>
+    <p>Weiß auf Cyan kommt auf 1,81:1. Für normalen Text verlangt WCAG AA mindestens 4,5:1. Der Button vom Anfang fällt also durch, und das nicht nur knapp. Mit <code>--on-primary</code> sind es 10,5:1. Genau deshalb gibt es dieses Token, und genau das soll die KI nicht raten müssen.</p>
+    <p>Im Test habe ich auch die Vorlage selbst geprüft: Text auf Hintergrund kommt im Dunkelmodus auf 15,98:1, der gedämpfte Text im Hellmodus auf 5,8:1 und der Bernstein-Text auf 6,64:1. Die Vorlage hält also, was der Styleguide verspricht.</p>
+
+    <h2>So bindet ihr den Server ein</h2>
+    <p>Der Server ist in Python mit dem MCP Python SDK 2.4 gebaut und braucht keine Anmeldung, weil er nur lokale Dateien liest. ZIP entpacken, eine virtuelle Umgebung anlegen, <code>requirements.txt</code> installieren und <code>server.py</code> im Host eintragen, zum Beispiel in Claude Desktop. Die Schritte stehen in der README.</p>
+    <p>Wer ein eigenes Design-System hat, setzt die Umgebungsvariable <code>DESIGN_DIR</code> auf einen Ordner mit <code>tokens.css</code> und <code>STYLEGUIDE.md</code>. Der Server erwartet CSS-Variablen in <code>:root</code> und Varianten über <code>data-theme="light"</code> und <code>data-brand="app"</code>. Andere Strukturen müsstet ihr im Parser ergänzen, der ist bewusst einfach gehalten.</p>
+
+    <h2>Wo die Grenzen liegen</h2>
+    <p><strong>Der Server prüft Werte, nicht Geschmack.</strong> Ob eine Seite gut aussieht, ob die Hierarchie stimmt und ob Bernstein wirklich nur zweimal vorkommt, sieht er nicht. Das bleibt beim Skill, beim Styleguide und am Ende bei euch.</p>
+    <p><strong>Der CSS-Check kennt nur Hex-Farben.</strong> Werte in <code>rgb()</code> oder Farbnamen wie <code>red</code> findet er noch nicht. Für den Anfang deckt das die häufigsten Fälle ab.</p>
+    <p><strong>Getestet ist er mit dem SDK-Client.</strong> Alle Tools und Ressourcen habe ich gegen die echte Vorlage geprüft. Den Alltag in einem Host muss er noch zeigen.</p>
+
+    <h2>Häufige Fragen zum Design-System als MCP-Server</h2>
+    <h3>Was sind Design-Tokens?</h3>
+    <p>Design-Tokens sind benannte Werte für Farben, Schriften, Abstände und Radien, zum Beispiel --primary oder --space-4. Komponenten nutzen nur diese Namen, nie feste Werte. So lässt sich ein Design an einer Stelle ändern.</p>
+    <h3>Brauche ich für mein Design-System einen MCP-Server oder reicht ein Skill?</h3>
+    <p>Ein Skill reicht, solange sich die Werte selten ändern und nichts gerechnet werden muss. Ein MCP-Server lohnt sich, wenn die Werte aus einer Datei kommen, die sich ändert, oder wenn etwas geprüft werden soll, etwa Kontraste. Beides zusammen funktioniert am besten.</p>
+    <h3>Funktioniert der Server auch mit meinem eigenen Design-System?</h3>
+    <p>Ja, solange es als CSS-Variablen vorliegt. Setzt DESIGN_DIR auf einen Ordner mit tokens.css und STYLEGUIDE.md. Varianten erkennt der Server über data-theme="light" und data-brand="app", andere Strukturen müsstet ihr im Parser ergänzen.</p>
+
+    <h2>Mein Fazit</h2>
+    <p>Markenregeln in einen Prompt zu schreiben, funktioniert ein Stück weit. Zuverlässiger wird es, wenn die KI die Werte aus der Quelle holt und das Ergebnis nachrechnen lässt. Das gilt für meine kleine Designvorlage genauso wie für ein großes Design-System mit vielen Marken. Und wie bei Intune gilt: Der Server darf lesen und prüfen, entschieden wird woanders.</p>
+    <p><a class="button" href="../assets/downloads/letmetrythis-design-mcp.zip">Server herunterladen (ZIP)</a> <a class="button button-secondary" href="../index.html#blog">Weitere Beiträge</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum.html">Impressum</a>
+      •
+      <a href="../datenschutz.html">Datenschutz</a>
+      •
+      <a href="../apps/hermescontrol-support.html">App Support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>
