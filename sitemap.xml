@@ -252,4 +252,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://letmetrythis.dev/blog/mcp-fuer-admins-erklaert.html</loc>
+    <lastmod>2027-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://letmetrythis.dev/blog/mcp-for-admins-explained-en.html</loc>
+    <lastmod>2027-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
