@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="Was ein KI-Skill ist, warum er bei jeder Wiederholung verlässlicher arbeitet als ein Prompt und wie ihr Admin-Routinen daraus macht. Mit Beispiel." />
+  <meta name="keywords" content="KI-Skills, Agent Skills, SKILL.md, Claude Skills, Prompt, Admin-Routinen, Intune Remediation, Arbeiten mit KI, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="de" />
+  <meta property="article:published_time" content="2027-01-06T07:30:00+01:00" />
+  <meta property="article:modified_time" content="2027-01-06T07:30:00+01:00" />
+  <meta property="article:section" content="KI" />
+  <meta property="article:tag" content="KI" />
+  <meta property="article:tag" content="Agent Skills" />
+  <meta property="article:tag" content="Intune" />
+  <meta property="article:tag" content="Automatisierung" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/ki-skills-admin-routinen.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/ki-skills-admin-routinen.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/ai-skills-admin-routines-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/ki-skills-admin-routinen.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Skills für Admin-Routinen: vom guten Prompt zur Anleitung, die jedes Mal funktioniert" />
+  <meta property="og:description" content="Ein guter Prompt funktioniert einmal. Ein Skill funktioniert jedes Mal. Was ich aus meinen eigenen Skills gelernt habe und wie ich sie auf Admin-Routinen übertrage." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/ki-skills-admin-routinen.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-ki-skills.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Titelbild: Vom Prompt zur Anleitung, mit der Ordnerstruktur eines Skills aus SKILL.md, Nachschlagedateien und Skripten" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Skills für Admin-Routinen: vom guten Prompt zur Anleitung, die jedes Mal funktioniert" />
+  <meta name="twitter:description" content="Ein guter Prompt funktioniert einmal. Ein Skill funktioniert jedes Mal. Was ich aus meinen eigenen Skills gelernt habe und wie ich sie auf Admin-Routinen übertrage." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-ki-skills.png" />
+  <title>KI-Skills für Admin-Routinen | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Skills für Admin-Routinen: vom guten Prompt zur Anleitung, die jedes Mal funktioniert",
+      "description": "Was ein KI-Skill ist, warum er bei jeder Wiederholung verlässlicher arbeitet als ein Prompt und wie ihr Admin-Routinen daraus macht. Mit Beispiel.",
+      "articleSection": "KI",
+      "keywords": [
+        "KI-Skills",
+        "Agent Skills",
+        "SKILL.md",
+        "Claude Skills",
+        "Prompt",
+        "Admin-Routinen",
+        "Intune Remediation",
+        "Arbeiten mit KI"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-ki-skills.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2027-01-06",
+      "dateModified": "2027-01-06",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/ki-skills-admin-routinen.html"
+      },
+      "citation": "https://agentskills.io/",
+      "inLanguage": "de"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist der Unterschied zwischen einem Prompt und einem Skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein Prompt ist eine einmalige Anweisung im Chat. Ein Skill ist eine gespeicherte Anleitung mit Name und Beschreibung, die die KI selbst lädt, wenn eine Aufgabe passt, und die Skripte und Nachschlagedateien mitbringen kann."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wo kann ich Skills nutzen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Claude in der App unter den Einstellungen und in Claude Code als Ordner unter ~/.claude/skills. Weitere KI-Werkzeuge unterstützen das offene Format, eine Übersicht steht auf agentskills.io. Wo es keine Skills gibt, hilft die Anleitung als Projektanweisung oder als erster Prompt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Muss ich programmieren können, um einen Skill zu schreiben?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. SKILL.md ist normaler Text mit zwei Zeilen Kopf. Skripte sind optional und lohnen sich erst, wenn ein Schritt jedes Mal exakt gleich ablaufen soll."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mit welcher Routine fange ich an?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mit der Aufgabe, die ihr der KI diese Woche zum dritten Mal erklärt. Schritte aufschreiben, laufen lassen und nach jedem Lauf nachbessern."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="LetMeTryThis.dev Startseite">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Hauptnavigation">
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#projects">Projekte</a>
+      <a href="../index.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Erreichbarkeit der Microsoft-Endpunkte und den Service-Status prüfen</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Das passende Script für einen ungesunden Windows-Client finden</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>Alle Windows-Updates mit KB und Build, täglich frisch von Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about.html">About</a>
+      <a href="ai-skills-admin-routines-en.html" hreflang="en">EN</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">KI · Arbeiten mit KI · 6. Januar 2027</p>
+    <h1>Skills für Admin-Routinen: vom guten Prompt zur Anleitung, die jedes Mal funktioniert</h1>
+
+    <p>„Erst <code>git fetch</code>, dann vom aktuellen <code>origin/main</code> einen Branch anlegen.“ Dieser Satz steht in meinem Blog-Skill, und er steht da nicht ohne Grund. Einmal hat die KI einen Beitrag auf einem lokalen Stand gebaut, der 21 Commits alt war, samt altem Design. Seitdem muss ich das nicht mehr jedes Mal dazusagen.</p>
+    <p>Genau das ist für mich der Unterschied zwischen einem Prompt und einem KI-Skill. Ein guter Prompt funktioniert einmal gut. Ein Skill funktioniert bei jeder Wiederholung gleich gut, weil die Lektionen drinstehen. Damit starte ich meinen Schwerpunkt für 2027: Arbeiten mit KI, und zwar mit Tiefe.</p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-ki-skills.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-ki-skills.png" alt="Titelbild: Vom Prompt zur Anleitung, mit der Ordnerstruktur eines Skills aus SKILL.md, Nachschlagedateien und Skripten" width="1200" height="627" /></a>
+      <figcaption>Ein Skill ist ein Ordner, kein Zauberspruch.</figcaption>
+    </figure>
+    <p><strong>Kurz gesagt:</strong> Ein Skill ist ein Ordner mit einer Anleitung namens SKILL.md und bei Bedarf Skripten und Nachschlagedateien. Die KI lädt ihn erst, wenn eine Aufgabe dazu passt. Ich nutze Skills im Job für Skripte und Security-Prüfungen und privat für diesen Blog. Die Muster dahinter sind überall dieselben: Schritte festhalten, Fehler einmal aufschreiben, feste Arbeit an Skripte geben und Grenzen klar benennen.</p>
+
+    <h2>Warum ein guter Prompt für Routinen nicht reicht</h2>
+    <p>Wer regelmäßig mit KI arbeitet, kennt das: Einmal gelingt ein richtig guter Prompt, das Ergebnis passt. Zwei Wochen später liegt der Prompt irgendwo im Chatverlauf, man schreibt ihn halb aus dem Kopf neu, und das Ergebnis ist anders. Nicht unbedingt schlechter, aber anders.</p>
+    <p>Bei einem Wichtelbrief ist das egal. Bei einer Admin-Routine nicht. Ein Remediation-Skript, das mal mit Logging kommt und mal ohne, mal mit den Exit-Codes, die Intune erwartet, und mal mit anderen, ist kein Werkzeug, sondern ein Glücksspiel. Routinen leben davon, dass sie jedes Mal gleich laufen.</p>
+
+    <h2>Was ein KI-Skill eigentlich ist</h2>
+    <p>Ein Skill ist erstaunlich unspektakulär: ein Ordner mit einer Datei <code>SKILL.md</code>. Oben stehen ein Name und eine Beschreibung, darunter die Anleitung in ganz normalem Text. Daneben dürfen Skripte, Vorlagen und Nachschlagedateien liegen. So sieht mein Blog-Skill aus:</p>
+    <pre class="code-block"><code>letmetrythis-blog/
+├── SKILL.md              Ablauf, Ton, Aufbau, Länge
+├── references/
+│   ├── vorlieben.md      was ich ausdrücklich so wollte
+│   ├── seite-und-seo.md  HTML-Gerüst, Meta-Daten, Sitemap
+│   └── linkedin.md       kurzer Post auf Deutsch und Englisch
+└── scripts/
+    ├── titelbild.py      Titelbild 1200 x 627 im Blog-Design
+    └── check_post.py     prüft Meta-Daten, Sprachverweise, Bilder</code></pre>
+    <p>Der Trick ist, wann die KI was liest. Beim Start kennt sie nur Name und Beschreibung aller Skills. Passt eine Aufgabe dazu, lädt sie die Anleitung, und die Nachschlagedateien erst, wenn sie sie wirklich braucht. Man kann also viele Skills bereithalten, ohne den Kontext vollzustopfen. Das Format hat Anthropic entwickelt und als offenen Standard veröffentlicht. Die Spezifikation steht auf <a href="https://agentskills.io/" rel="noopener" target="_blank">agentskills.io</a>, und inzwischen verstehen es auch andere KI-Werkzeuge.</p>
+
+    <h2>Meine Skills: vom Skripttest bis zum Blog</h2>
+    <p>Im Job habe ich inzwischen ein paar Skills im Einsatz. Einer testet Skripte, bevor sie irgendwo hingehen. Dazu kommen der Security-Audit-Skill von Cloudflare, mit dem ich auch <a href="security-audit-github-repos-cloudflare-skill.html">alle meine GitHub-Repos geprüft</a> habe, und der IntuneAutomation-Skill, der der KI Stilregeln und ähnliche Skripte aus einer Bibliothek zeigt, bevor sie neues PowerShell schreibt.</p>
+    <p>Privat kam der Blog dazu. Jeder Beitrag hier besteht aus deutschem und englischem Text, Titelbild, SEO und einem LinkedIn-Post. Das sind jedes Mal dieselben Handgriffe in derselben Reihenfolge, also genau das, was eine Routine ausmacht. Daraus sind drei Skills geworden: einer für den Beitrag, einer für LinkedIn und einer für das Design, damit Webseite, App und Grafiken zusammenpassen.</p>
+    <p>Und ja, mein allererster Skill war ein <a href="weihnachtswichtel-ideen-ki-skill.html">Weihnachtswichtel</a>. Der plant im Advent jeden Abend einen Streich für unseren Sohn. Ernsthafte Admin-Arbeit ist das nicht, aber genau dort habe ich gelernt, wie viel Struktur eine gute Anleitung braucht.</p>
+
+    <h2>Fünf Dinge, die aus einem Prompt eine Anleitung machen</h2>
+    <h3>1. Die Beschreibung entscheidet, ob der Skill greift</h3>
+    <p>Die Beschreibung ist kein Titel, sondern ein Auslöser. In meinem Blog-Skill steht nicht „Blog-Skill“, sondern wann er gilt: wenn ich einen Beitrag schreiben, überarbeiten oder veröffentlichen will oder einfach „mach da einen Beitrag draus“ sage. Je klarer die Beschreibung, desto zuverlässiger erkennt die KI, wann der Skill dran ist.</p>
+    <h3>2. Fehler einmal aufschreiben</h3>
+    <p>Der Satz mit dem <code>git fetch</code> ist so ein Fall. Ein Skill ist das Gedächtnis für die Fehler, die man nicht zweimal machen will. Im Admin-Alltag kennen wir das als gutes Runbook, nur dass dieses Runbook auch wirklich gelesen wird.</p>
+    <h3>3. Feste Arbeit an Skripte geben</h3>
+    <p>Mein Titelbild baut kein Sprachmodell nach Gefühl, sondern ein Python-Skript mit festen Maßen, Farben und Schriften. Ein zweites Skript prüft jede Seite auf Meta-Daten, Sprachverweise und Bildgrößen. Die KI füllt die Inhalte, das Skript sorgt dafür, dass das Format stimmt. Was ein Skript zuverlässig kann, soll die KI nicht jedes Mal neu würfeln.</p>
+    <h3>4. Vorlieben sammeln statt wiederholen</h3>
+    <p>Neben der Anleitung liegt die Datei <code>vorlieben.md</code>. Dort steht mit Datum, was ich einmal ausdrücklich so wollte. Zum Beispiel, dass ein Abschnitt über die Technik dieser Webseite raus musste, weil er im Beitrag nichts zu suchen hatte. Der Skill ist angewiesen, solche Wünsche dort einzutragen. So muss ich Dinge nur einmal sagen.</p>
+    <h3>5. Grenzen hineinschreiben</h3>
+    <p>Keine erfundenen Zahlen oder Testergebnisse, keine Kundennamen oder Tenant-IDs, nichts veröffentlichen, bevor ich es sage. Das sind die Regeln, die ich auch jedem neuen Kollegen am ersten Tag sagen würde. Im Skill stehen sie, bevor etwas schiefgeht, und nicht erst danach.</p>
+
+    <h2>So sieht ein Skill für eine Admin-Routine aus</h2>
+    <p>Wie klein so ein Skill anfangen kann, zeigt ein vereinfachtes Beispiel für Intune-Remediations. Es ist eine gekürzte Vorlage zum Mitnehmen, nicht eins zu eins einer meiner Skills:</p>
+    <pre class="code-block"><code>---
+name: intune-remediation
+description: Use when writing or reviewing an Intune remediation
+  (detection and remediation script) for Windows devices.
+---
+
+# Intune-Remediation erstellen
+
+## Ablauf
+1. Klären, was erkannt und was behoben werden soll und in welchem
+   Kontext das Skript läuft (SYSTEM oder angemeldeter Benutzer).
+2. Erkennungsskript: nur lesen, nichts ändern. Exit 0 = in Ordnung,
+   Exit 1 = Behebung nötig. Eine kurze Zeile ausgeben, die im
+   Intune-Bericht lesbar ist.
+3. Behebungsskript: beliebig oft ausführbar, ohne Schaden anzurichten.
+4. Beide Skripte auf Syntax prüfen und offen sagen, was nicht auf
+   einem echten Gerät lief.
+
+## Grenzen
+- Keine Tenant-IDs, Kundennamen oder Kennwörter in Skripten.
+- Nichts aus Ordnern starten, in die Benutzer schreiben können.</code></pre>
+    <p>Die letzte Regel kommt übrigens direkt aus meinem Security-Audit, wo genau so ein Fall aufgefallen ist. Ein Skill sagt, wie etwas gemacht wird. Woher die KI Wissen und Daten bekommt, ist eine andere Frage, dafür gibt es MCP-Server. Was MCP ist, erkläre ich in einem der nächsten Beiträge.</p>
+    <p>Als Nächstes baue ich einen Skill für Corporate Design: Dokumente, Präsentationen und Co. sollen direkt in den richtigen Farben, Schriften und Vorlagen herauskommen, statt dass ich hinterher jede Folie nachziehe. Wie das läuft, erzähle ich, wenn er fertig ist.</p>
+
+    <h2>Wo Skills an Grenzen stoßen</h2>
+    <ul>
+    <li><strong>Verlässlicher, nicht unfehlbar:</strong> Ein Skill senkt die Streuung, er ersetzt nicht das Prüfen. Gerade bei Skripten, die als SYSTEM laufen.</li>
+    <li><strong>Skills führen Code aus:</strong> Fremde Skills vorher lesen, wie jedes andere Skript aus dem Internet auch.</li>
+    <li><strong>Keine Geheimnisse:</strong> Ein Skill ist eine Textdatei, die man gern teilt. Kennwörter, Schlüssel und Kundendaten gehören nicht hinein.</li>
+    <li><strong>Skills wachsen:</strong> Mein Blog-Skill hat inzwischen gut 7 KB Anleitung. Wird es mehr, gehört Detailwissen in Nachschlagedateien, die nur bei Bedarf geladen werden.</li>
+    </ul>
+
+    <h2>Häufige Fragen zu KI-Skills</h2>
+    <h3>Was ist der Unterschied zwischen einem Prompt und einem Skill?</h3>
+    <p>Ein Prompt ist eine einmalige Anweisung im Chat. Ein Skill ist eine gespeicherte Anleitung mit Name und Beschreibung, die die KI selbst lädt, wenn eine Aufgabe passt, und die Skripte und Nachschlagedateien mitbringen kann.</p>
+    <h3>Wo kann ich Skills nutzen?</h3>
+    <p>In Claude in der App unter den Einstellungen und in Claude Code als Ordner unter ~/.claude/skills. Weitere KI-Werkzeuge unterstützen das offene Format, eine Übersicht steht auf agentskills.io. Wo es keine Skills gibt, hilft die Anleitung als Projektanweisung oder als erster Prompt.</p>
+    <h3>Muss ich programmieren können, um einen Skill zu schreiben?</h3>
+    <p>Nein. SKILL.md ist normaler Text mit zwei Zeilen Kopf. Skripte sind optional und lohnen sich erst, wenn ein Schritt jedes Mal exakt gleich ablaufen soll.</p>
+    <h3>Mit welcher Routine fange ich an?</h3>
+    <p>Mit der Aufgabe, die ihr der KI diese Woche zum dritten Mal erklärt. Schritte aufschreiben, laufen lassen und nach jedem Lauf nachbessern.</p>
+
+    <h2>Mein Fazit</h2>
+    <p>Skripttests, Security-Prüfungen, Blogbeiträge und bald Corporate Design: Was davon wiederkehrt, bekommt bei mir einen Skill. Der größte Gewinn ist nicht, dass die KI schneller wird. Es ist, dass ich ihr Dinge nur noch einmal erklären muss.</p>
+    <p>Nehmt euch die eine Routine vor, die euch am meisten nervt, und macht einen Skill daraus. Es muss nicht perfekt sein. Es muss erstmal funktionieren.</p>
+    <p><a class="button" href="https://github.com/roalhelm/weihnachtswichtel-skill" rel="noopener" target="_blank">Einen fertigen Skill auf GitHub ansehen</a> <a class="button button-secondary" href="../index.html#blog">Weitere Beiträge</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum.html">Impressum</a>
+      •
+      <a href="../datenschutz.html">Datenschutz</a>
+      •
+      <a href="../apps/hermescontrol-support.html">App Support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>
