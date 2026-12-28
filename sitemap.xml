@@ -240,4 +240,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://letmetrythis.dev/blog/ki-agenten-erklaert.html</loc>
+    <lastmod>2027-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://letmetrythis.dev/blog/ai-agents-explained-en.html</loc>
+    <lastmod>2027-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
