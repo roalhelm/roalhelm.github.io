@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="KI-Skill erstellen: Aufbau der SKILL.md, Einbindung in Claude, Claude Code und GitHub Copilot und Best Practices, mit Beispiel-Skill zum Download." />
+  <meta name="keywords" content="KI-Skill erstellen, Agent Skills, SKILL.md, Claude Skills, Claude Code Skills, GitHub Copilot Skills, Best Practices, Intune Remediation, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="de" />
+  <meta property="article:published_time" content="2027-01-13T07:30:00+01:00" />
+  <meta property="article:modified_time" content="2027-01-13T07:30:00+01:00" />
+  <meta property="article:section" content="KI" />
+  <meta property="article:tag" content="KI" />
+  <meta property="article:tag" content="Agent Skills" />
+  <meta property="article:tag" content="Anleitung" />
+  <meta property="article:tag" content="Intune" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/ki-skill-erstellen-anleitung.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/ki-skill-erstellen-anleitung.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/how-to-build-ai-skill-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/ki-skill-erstellen-anleitung.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="KI-Skill erstellen: Aufbau, Einbindung und Best Practices" />
+  <meta property="og:description" content="So baut ihr einen KI-Skill: SKILL.md, Ordnerstruktur, Einbindung in Claude, Claude Code und Copilot und zehn Best Practices. Mit Beispiel-Skill für Intune-Remediations." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/ki-skill-erstellen-anleitung.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-skill-anleitung.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Titelbild: Einen KI-Skill bauen, mit dem Kopf einer SKILL.md aus Name und Beschreibung" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KI-Skill erstellen: Aufbau, Einbindung und Best Practices" />
+  <meta name="twitter:description" content="So baut ihr einen KI-Skill: SKILL.md, Ordnerstruktur, Einbindung in Claude, Claude Code und Copilot und zehn Best Practices. Mit Beispiel-Skill für Intune-Remediations." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-skill-anleitung.png" />
+  <title>KI-Skill erstellen: Anleitung | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "KI-Skill erstellen: Aufbau, Einbindung und Best Practices",
+      "description": "KI-Skill erstellen: Aufbau der SKILL.md, Einbindung in Claude, Claude Code und GitHub Copilot und Best Practices, mit Beispiel-Skill zum Download.",
+      "articleSection": "KI",
+      "keywords": [
+        "KI-Skill erstellen",
+        "Agent Skills",
+        "SKILL.md",
+        "Claude Skills",
+        "Claude Code Skills",
+        "GitHub Copilot Skills",
+        "Best Practices",
+        "Intune Remediation"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-skill-anleitung.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2027-01-13",
+      "dateModified": "2027-01-13",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/ki-skill-erstellen-anleitung.html"
+      },
+      "citation": "https://agentskills.io/",
+      "inLanguage": "de"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Welche Felder braucht eine SKILL.md mindestens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nur name und description im YAML-Kopf. Der Name darf höchstens 64 Zeichen haben und nur Kleinbuchstaben, Ziffern und Bindestriche enthalten, die Beschreibung höchstens 1.024 Zeichen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie lang darf ein Skill sein?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Spezifikation empfiehlt, die SKILL.md unter 500 Zeilen zu halten. Längeres Wissen gehört in eigene Dateien unter references/, die nur bei Bedarf geladen werden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum greift mein Skill nicht?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meist liegt es an der Beschreibung. Sie muss sagen, wann der Skill dran ist, und die Begriffe enthalten, die in der Anfrage stehen. In Claude Code und Copilot könnt ihr den Skill zum Testen auch direkt mit / und seinem Namen aufrufen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich denselben Skill in Claude und Copilot nutzen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, das Format ist ein offener Standard. Nur der Ablageort unterscheidet sich, und werkzeugspezifische Zusatzfelder im Kopf werden von anderen Werkzeugen ignoriert."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="LetMeTryThis.dev Startseite">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Hauptnavigation">
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#projects">Projekte</a>
+      <a href="../index.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Erreichbarkeit der Microsoft-Endpunkte und den Service-Status prüfen</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Das passende Script für einen ungesunden Windows-Client finden</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>Alle Windows-Updates mit KB und Build, täglich frisch von Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about.html">About</a>
+      <a href="how-to-build-ai-skill-en.html" hreflang="en">EN</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">KI · Anleitung · 13. Januar 2027</p>
+    <h1>KI-Skill erstellen: Aufbau, Einbindung und Best Practices</h1>
+
+    <p>Letzte Woche ging es darum, <a href="ki-skills-admin-routinen.html">warum ein Skill bei jeder Wiederholung besser arbeitet als ein Prompt</a>. Heute geht es ums Handwerk: Wie sieht ein Skill von innen aus, wie baut ihr euren ersten, und wie bekommt ihr ihn in Claude, Claude Code oder GitHub Copilot?</p>
+    <p>Als Beispiel baue ich einen Skill, der Intune-Remediation-Skripte prüft, bevor sie hochgeladen werden. Den könnt ihr am Ende herunterladen und anpassen.</p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-skill-anleitung.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-skill-anleitung.png" alt="Titelbild: Einen KI-Skill bauen, mit dem Kopf einer SKILL.md aus Name und Beschreibung" width="1200" height="627" /></a>
+      <figcaption>Zwei Pflichtfelder, dann normaler Text.</figcaption>
+    </figure>
+    <p><strong>Kurz gesagt:</strong> Ein Skill ist ein Ordner mit einer Datei SKILL.md. Darin stehen ein Name, eine Beschreibung und die Anleitung als Markdown, daneben optional Skripte und Nachschlagedateien. Die Beschreibung entscheidet, wann die KI den Skill lädt, deshalb verdient sie die meiste Sorgfalt. Eingebunden wird er in Claude per ZIP-Upload, in Claude Code und Copilot als Ordner an einem festen Ort.</p>
+
+    <h2>Was ein KI-Skill ist und was nicht</h2>
+    <p>Ein Skill ist eine gespeicherte Anleitung, die die KI selbst hervorholt, wenn eine Aufgabe dazu passt. Das unterscheidet ihn von den Dingen, mit denen er oft verwechselt wird:</p>
+    <ul>
+    <li><strong>Prompt:</strong> wirkt einmal, in diesem Chat. Gut für eine einzelne Aufgabe.</li>
+    <li><strong>Projektanweisung:</strong> wirkt in jedem Chat des Projekts. Gut für Regeln, die immer gelten.</li>
+    <li><strong>Skill:</strong> wirkt nur, wenn die Aufgabe passt. Gut für eine Routine mit festen Schritten.</li>
+    <li><strong>MCP-Server:</strong> wirkt, wenn die KI Daten oder Aktionen braucht. Gut für den Zugriff auf Systeme wie Intune.</li>
+    </ul>
+    <p>Ein Skill sagt also, wie etwas gemacht wird. Ein MCP-Server liefert, womit. Beides ergänzt sich gut, ersetzt sich aber nicht.</p>
+
+    <h2>Der Aufbau eines Skills</h2>
+    <p>Das Format ist ein offener Standard, die <a href="https://agentskills.io/specification" rel="noopener" target="_blank">Spezifikation</a> steht auf agentskills.io. Pflicht ist nur die Datei <code>SKILL.md</code> in einem Ordner, der genauso heißt wie der Skill:</p>
+    <pre class="code-block"><code>intune-remediation-review/
+├── SKILL.md            Pflicht: Kopf und Anleitung
+├── scripts/            optional: Code, den die KI ausführt
+├── references/         optional: Nachschlagewissen
+└── assets/             optional: Vorlagen, Beispieldateien</code></pre>
+    <p>Die <code>SKILL.md</code> beginnt mit einem kurzen Kopf in YAML. Zwei Felder sind Pflicht:</p>
+    <ul>
+    <li><strong>name:</strong> höchstens 64 Zeichen, nur Kleinbuchstaben, Ziffern und Bindestriche, kein Bindestrich am Anfang oder Ende und keine zwei hintereinander. Er muss dem Ordnernamen entsprechen.</li>
+    <li><strong>description:</strong> höchstens 1.024 Zeichen. Sie sagt, was der Skill tut und wann er verwendet werden soll.</li>
+    </ul>
+    <p>Optional sind <code>license</code>, <code>compatibility</code> für besondere Voraussetzungen, <code>metadata</code> für Autor oder Version und das noch experimentelle <code>allowed-tools</code>. Unter dem Kopf folgt die eigentliche Anleitung in normalem Markdown, ohne feste Vorgaben.</p>
+    <p>Geladen wird in drei Stufen. Beim Start kennt die KI nur Name und Beschreibung, laut Spezifikation rund 100 Tokens pro Skill. Passt eine Aufgabe, liest sie die ganze <code>SKILL.md</code>. Skripte und Nachschlagedateien kommen erst dazu, wenn ein Schritt sie braucht.</p>
+
+    <h2>Schritt für Schritt: ein Skill für Remediation-Skripte</h2>
+    <ol>
+    <li><strong>Eine Routine wählen.</strong> Am besten eine, die ihr der KI schon mehrfach erklärt habt. Bei mir ist das die Frage, ob ein Remediation-Paar sauber gebaut ist.</li>
+    <li><strong>Den Ordner anlegen.</strong> Name in Kleinbuchstaben mit Bindestrichen, zum Beispiel <code>intune-remediation-review</code>.</li>
+    <li><strong>Die Beschreibung schreiben.</strong> Was tut der Skill, und bei welchen Formulierungen soll er greifen? „Hilft bei Skripten“ ist zu wenig. Nennt die Begriffe, die in einer echten Anfrage stehen würden: Remediation, Erkennungsskript, Exit-Code, hochladen.</li>
+    <li><strong>Die Anleitung schreiben.</strong> Nummerierte Schritte, eine Checkliste und klare Grenzen. Schreibt nur auf, was die KI nicht ohnehin weiß. Was eine Remediation grundsätzlich ist, weiß sie. Wie ihr sie haben wollt, nicht.</li>
+    <li><strong>Feste Arbeit auslagern.</strong> Was immer exakt gleich laufen soll, gehört in ein Skript unter <code>scripts/</code>. Hier ist das eine Syntaxprüfung mit dem PowerShell-Parser.</li>
+    <li><strong>Testen.</strong> Drei oder vier echte Testfälle nehmen, darunter ein absichtlich kaputtes Skript, und das Ergebnis mit und ohne Skill vergleichen. Was schiefgeht, kommt in die Anleitung.</li>
+    </ol>
+    <p>So sieht die fertige <code>SKILL.md</code> aus:</p>
+    <pre class="code-block"><code>---
+name: intune-remediation-review
+description: Prüft Intune-Remediation-Skripte für Windows (Erkennung und Behebung) auf Exit-Codes, Ausgabe, Wiederholbarkeit, Ausführungskontext und unsichere Pfade. Verwenden, wenn ein Remediation-Skript geschrieben, überarbeitet oder vor dem Hochladen in Intune geprüft werden soll.
+metadata:
+  author: letmetrythis.dev
+  version: "1.0"
+---
+
+# Intune-Remediation prüfen
+
+## Ablauf
+1. Beide Skripte lesen und den Kontext klären: SYSTEM oder angemeldeter
+   Benutzer, 64-Bit-PowerShell ja oder nein.
+2. Die Syntax mit `scripts/test-syntax.ps1 -Path &lt;Datei&gt;` prüfen.
+   Erst weitermachen, wenn das Skript mit Exit 0 endet.
+3. Die Checkliste durchgehen und jeden Punkt mit ok, Hinweis oder Fehler
+   bewerten.
+4. Das Ergebnis als Tabelle ausgeben: Fehler zuerst, mit Zeilennummer
+   und einem konkreten Vorschlag.
+
+## Checkliste
+- Das Erkennungsskript ändert nichts am System.
+- Exit 0 heißt in Ordnung, Exit 1 heißt Behebung nötig.
+- Die letzte Ausgabezeile ist kurz und im Intune-Bericht verständlich.
+- Das Behebungsskript lässt sich beliebig oft ausführen, ohne Schaden.
+- Läuft das Skript als SYSTEM, startet es nichts aus Ordnern, in die
+  Benutzer schreiben können.
+- Keine Kennwörter, Tenant-IDs oder Kundennamen im Code.
+
+## Grenzen
+- Skripte nie selbst auf Geräten oder gegen einen Tenant ausführen.
+- Was nicht auf einem echten Gerät lief, als ungetestet kennzeichnen.</code></pre>
+    <p>Und das Skript, auf das Schritt 2 verweist. Es führt nichts aus, sondern lässt nur den PowerShell-Parser über die Dateien laufen. Ich habe es mit PowerShell 7.4 gegen ein fehlerfreies und ein absichtlich kaputtes Skript getestet, unter Windows PowerShell 5.1 noch nicht.</p>
+    <pre class="code-block"><code>&lt;#
+.SYNOPSIS
+    Prüft PowerShell-Dateien auf Syntaxfehler, ohne sie auszuführen.
+.EXAMPLE
+    .\test-syntax.ps1 -Path .\detect.ps1, .\remediate.ps1
+.NOTES
+    Exit 0 = alle Dateien fehlerfrei, Exit 1 = mindestens ein Fehler.
+#&gt;
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory = $true, HelpMessage = 'Pfade zu den Skripten, die geprüft werden sollen')]
+    [ValidateNotNullOrEmpty()]
+    [string[]]$Path
+)
+
+$failed = $false
+foreach ($file in $Path) {
+    if (-not (Test-Path -LiteralPath $file)) {
+        Write-Warning "Nicht gefunden: $file"
+        $failed = $true
+        continue
+    }
+    $errors = $null
+    $null = [System.Management.Automation.Language.Parser]::ParseFile(
+        (Resolve-Path -LiteralPath $file).Path, [ref]$null, [ref]$errors)
+    if ($errors) {
+        $failed = $true
+        foreach ($e in $errors) {
+            Write-Output ("{0}:{1}: {2}" -f $file, $e.Extent.StartLineNumber, $e.Message)
+        }
+    } else {
+        Write-Output "${file}: ok"
+    }
+}
+if ($failed) { exit 1 }
+exit 0</code></pre>
+
+    <h2>Skills einbinden: Claude, Claude Code, Copilot</h2>
+    <ul>
+    <li><strong>Claude (App und Web):</strong> den Ordner als ZIP packen und unter <em>Customize &gt; Skills</em> über „+“ und „Upload a skill“ hochladen. Voraussetzung ist die eingeschaltete Codeausführung unter <em>Settings &gt; Capabilities</em>.</li>
+    <li><strong>Claude Code:</strong> den Ordner nach <code>~/.claude/skills/</code> kopieren (für alle eigenen Projekte) oder nach <code>.claude/skills/</code> im Repo (für alle, die das Repo nutzen). Er greift automatisch oder per <code>/intune-remediation-review</code>.</li>
+    <li><strong>GitHub Copilot in VS Code:</strong> den Ordner nach <code>.github/skills/</code> im Repo oder nach <code>~/.copilot/skills/</code> legen. Er greift automatisch oder über <code>/</code> im Chat.</li>
+    <li><strong>ChatGPT, Gemini und andere:</strong> wo es keine Skills gibt, den Inhalt der SKILL.md als Projektanweisung, eigenen GPT oder Gem einfügen. Skripte laufen dort meist nicht mit.</li>
+    </ul>
+    <p>Die Menünamen ändern sich gern, Stand ist Ende Dezember 2026. Die Anleitungen dazu stehen bei <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" rel="noopener" target="_blank">Claude</a>, <a href="https://code.claude.com/docs/en/skills" rel="noopener" target="_blank">Claude Code</a> und <a href="https://code.visualstudio.com/docs/agent-customization/agent-skills" rel="noopener" target="_blank">VS Code</a>. Ein Skill im Repo hat übrigens einen schönen Nebeneffekt: Das ganze Team arbeitet mit derselben Anleitung, und Änderungen laufen über Pull Requests.</p>
+
+    <h2>Best Practices: was einen guten Skill ausmacht</h2>
+    <ul>
+    <li><strong>Die Beschreibung ist der Auslöser.</strong> In der dritten Person schreiben, was der Skill tut und wann er dran ist, mit den Begriffen, die in echten Anfragen vorkommen.</li>
+    <li><strong>Kurz bleiben.</strong> Die SKILL.md unter 500 Zeilen halten. Alles, was nur manchmal gebraucht wird, in Dateien unter <code>references/</code> auslagern und direkt aus der SKILL.md verlinken, nicht über mehrere Ebenen.</li>
+    <li><strong>Nur schreiben, was die KI nicht weiß.</strong> Eure Regeln, eure Reihenfolge, eure Ausnahmen. Keine Einführung in PowerShell.</li>
+    <li><strong>Genauigkeit nach Risiko.</strong> Wo vieles richtig sein kann, reicht eine grobe Richtung. Wo ein Fehler wehtut, gibt es feste Schritte oder ein Skript.</li>
+    <li><strong>Prüfschleifen einbauen.</strong> „Erst weitermachen, wenn die Prüfung fehlerfrei ist“ ist einer der wirksamsten Sätze in einem Skill.</li>
+    <li><strong>Fehler einmal aufschreiben.</strong> Jeder Ausrutscher, den ihr korrigiert, wird eine Zeile im Skill. So wird er mit jeder Runde besser.</li>
+    <li><strong>Vorlieben sammeln.</strong> Eine Datei wie <code>references/vorlieben.md</code>, in die der Skill neue Wünsche mit Datum einträgt, erspart euch das ständige Wiederholen.</li>
+    <li><strong>Einheitliche Begriffe.</strong> Ein Wort pro Sache. Wer mal „Erkennungsskript“ und mal „Detection“ schreibt, macht es der KI unnötig schwer.</li>
+    <li><strong>Mit Testfällen arbeiten.</strong> Vor dem Feinschliff drei Aufgaben festlegen, an denen ihr messt, ob der Skill hilft. Anthropic empfiehlt außerdem, mit den Modellen zu testen, die ihr wirklich nutzt.</li>
+    <li><strong>Keine Daten mit Ablaufdatum.</strong> Versionen und Termine veralten. Was sich oft ändert, gehört in eine Nachschlagedatei oder wird live abgefragt.</li>
+    </ul>
+
+    <h2>Sicherheit: Skills sind Code</h2>
+    <p>Ein Skill mit Skripten führt auf eurem Rechner oder in einer Sandbox Code aus. Behandelt fremde Skills deshalb wie jedes andere Skript aus dem Internet: lesen, verstehen, dann erst einbinden. Bei mir hat ein <a href="security-audit-github-repos-cloudflare-skill.html">Security-Audit-Skill</a> genau solche Stellen in meinen eigenen Repos gefunden.</p>
+    <ul>
+    <li>Keine Kennwörter, Schlüssel, Tenant-IDs oder Kundennamen in einen Skill schreiben. Er ist eine Textdatei, die man gern weitergibt.</li>
+    <li><code>allowed-tools</code> sparsam setzen. Was vorab freigegeben ist, fragt nicht mehr nach.</li>
+    <li>Klare Grenzen in die Anleitung: was der Skill nie tun darf, zum Beispiel selbst gegen einen Tenant laufen.</li>
+    </ul>
+
+    <h2>Häufige Fragen zum Erstellen von Skills</h2>
+    <h3>Welche Felder braucht eine SKILL.md mindestens?</h3>
+    <p>Nur name und description im YAML-Kopf. Der Name darf höchstens 64 Zeichen haben und nur Kleinbuchstaben, Ziffern und Bindestriche enthalten, die Beschreibung höchstens 1.024 Zeichen.</p>
+    <h3>Wie lang darf ein Skill sein?</h3>
+    <p>Die Spezifikation empfiehlt, die SKILL.md unter 500 Zeilen zu halten. Längeres Wissen gehört in eigene Dateien unter references/, die nur bei Bedarf geladen werden.</p>
+    <h3>Warum greift mein Skill nicht?</h3>
+    <p>Meist liegt es an der Beschreibung. Sie muss sagen, wann der Skill dran ist, und die Begriffe enthalten, die in der Anfrage stehen. In Claude Code und Copilot könnt ihr den Skill zum Testen auch direkt mit / und seinem Namen aufrufen.</p>
+    <h3>Kann ich denselben Skill in Claude und Copilot nutzen?</h3>
+    <p>Ja, das Format ist ein offener Standard. Nur der Ablageort unterscheidet sich, und werkzeugspezifische Zusatzfelder im Kopf werden von anderen Werkzeugen ignoriert.</p>
+
+    <h2>Mein Fazit</h2>
+    <p>Ein Skill ist schneller gebaut als gedacht: ein Ordner, zwei Pflichtfelder, eine Anleitung in normalem Text. Die eigentliche Arbeit kommt danach, wenn ihr ihn benutzt und jeden Ausrutscher einmal aufschreibt. Fangt klein an, mit einer Routine, die euch nervt.</p>
+    <p>Den Beispiel-Skill könnt ihr als ZIP herunterladen und direkt in Claude hochladen oder in Claude Code und Copilot entpacken. Passt die Checkliste an eure Regeln an, dann ist es euer Skill.</p>
+    <p><a class="button" href="../assets/downloads/intune-remediation-review.zip">Beispiel-Skill herunterladen</a> <a class="button button-secondary" href="../index.html#blog">Weitere Beiträge</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum.html">Impressum</a>
+      •
+      <a href="../datenschutz.html">Datenschutz</a>
+      •
+      <a href="../apps/hermescontrol-support.html">App Support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>
