@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="Governance für KI-Agenten im IT-Betrieb: eigene Identität, minimale Rechte, Freigaben und Protokoll. Fünf Fragen, bevor ein Agent schreiben darf." />
+  <meta name="keywords" content="KI-Agenten Governance, Least Privilege, Entra Agent ID, Agent 365, Automationskonten, Intune, Schatten-KI, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="de" />
+  <meta property="article:published_time" content="2027-02-17T07:30:00+01:00" />
+  <meta property="article:modified_time" content="2027-02-17T07:30:00+01:00" />
+  <meta property="article:section" content="KI" />
+  <meta property="article:tag" content="KI" />
+  <meta property="article:tag" content="KI-Agenten" />
+  <meta property="article:tag" content="Governance" />
+  <meta property="article:tag" content="Entra" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/ki-agenten-governance-it-betrieb.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/ki-agenten-governance-it-betrieb.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/ai-agent-governance-it-operations-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/ki-agenten-governance-it-betrieb.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="KI-Agenten im IT-Betrieb brauchen Governance, bevor sie etwas ändern dürfen" />
+  <meta property="og:description" content="Ein KI-Agent ist ein Konto, das selbst entscheidet. Fünf Fragen zu Identität, Verantwortung, Rechten, Freigabe und Protokoll, mit Entra Agent ID und Agent 365." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/ki-agenten-governance-it-betrieb.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-agenten-governance.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Titelbild: KI-Agenten brauchen Governance, mit fünf Fragen zu Identität, Verantwortung, Rechten, Freigabe und Protokoll" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KI-Agenten im IT-Betrieb brauchen Governance, bevor sie etwas ändern dürfen" />
+  <meta name="twitter:description" content="Ein KI-Agent ist ein Konto, das selbst entscheidet. Fünf Fragen zu Identität, Verantwortung, Rechten, Freigabe und Protokoll, mit Entra Agent ID und Agent 365." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-agenten-governance.png" />
+  <title>KI-Agenten Governance im IT-Betrieb | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "KI-Agenten im IT-Betrieb brauchen Governance, bevor sie etwas ändern dürfen",
+      "description": "Governance für KI-Agenten im IT-Betrieb: eigene Identität, minimale Rechte, Freigaben und Protokoll. Fünf Fragen, bevor ein Agent schreiben darf.",
+      "articleSection": "KI",
+      "keywords": [
+        "KI-Agenten Governance",
+        "Least Privilege",
+        "Entra Agent ID",
+        "Agent 365",
+        "Automationskonten",
+        "Intune",
+        "Schatten-KI"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-agenten-governance.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2027-02-17",
+      "dateModified": "2027-02-17",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/ki-agenten-governance-it-betrieb.html"
+      },
+      "inLanguage": "de"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="LetMeTryThis.dev Startseite">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Hauptnavigation">
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#projects">Projekte</a>
+      <a href="../index.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Erreichbarkeit der Microsoft-Endpunkte und den Service-Status prüfen</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Das passende Script für einen ungesunden Windows-Client finden</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>Alle Windows-Updates mit KB und Build, täglich frisch von Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about.html">About</a>
+      <a href="ai-agent-governance-it-operations-en.html" hreflang="en">EN</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">KI · Governance · 17. Februar 2027</p>
+    <h1>KI-Agenten im IT-Betrieb brauchen Governance, bevor sie etwas ändern dürfen</h1>
+
+    <p>Wenn mein <a href="hermes-control-ki-server-vom-iphone-steuern.html">Hermes Agent</a> zu Hause ein Werkzeug aufrufen will, das etwas verändert, fragt er vorher. Ich bestätige auf dem iPhone, und erst dann passiert es. Ein Agent, ein Benutzer, eine Freigabe: Bei mir im Homeoffice ist das die ganze Governance.</p>
+    <p>Im IT-Betrieb sieht das anders aus. Da gibt es Automationskonten, App-Registrierungen, Runbooks, bald Agenten in Intune und dazu Agenten, die Kollegen sich selbst gebaut haben. Spätestens wenn einer davon mehr darf als lesen, braucht es Regeln für KI-Agenten. Und zwar bevor der erste etwas tut, das niemand wollte.</p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-agenten-governance.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-agenten-governance.png" alt="Titelbild: KI-Agenten brauchen Governance, mit fünf Fragen zu Identität, Verantwortung, Rechten, Freigabe und Protokoll" width="1200" height="627" /></a>
+      <figcaption>Fünf Fragen, bevor ein Agent schreiben darf.</figcaption>
+    </figure>
+    <p><strong>Kurz gesagt:</strong> Ein KI-Agent ist im Betrieb ein weiteres Konto, das handelt. Er braucht deshalb dieselben Regeln wie ein Automationskonto, nur strenger: eine eigene Identität, eine verantwortliche Person, minimale Rechte, eine Freigabe für alles, was etwas ändert, und ein Protokoll. Microsoft liefert mit Entra Agent ID und Agent 365 inzwischen die Bausteine dafür. Die Entscheidungen muss trotzdem jedes Team selbst treffen.</p>
+
+    <h2>Ein Agent ist ein Konto, das selbst entscheidet</h2>
+    <p>Ein Skript macht, was drinsteht. Ein Agent entscheidet nach jedem Schritt neu, was er als Nächstes tut. Das ist seine Stärke, und genau deshalb reicht „er hat halt dieselben Rechte wie ich“ nicht. Was ein Agent liest, kann ihn auf Ideen bringen. Eine präparierte Mail oder ein Ticket mit versteckter Anweisung ist für ein Skript nur Text, für einen Agenten unter Umständen ein Auftrag. Das nennt man Prompt Injection, und ich habe es im <a href="ki-agenten-erklaert.html">Beitrag über KI-Agenten</a> schon kurz angesprochen.</p>
+    <p>Die Frage ist also nicht, ob man einem Agenten vertraut. Die Frage ist, wie groß der Schaden sein kann, wenn er sich irrt oder jemand ihn austrickst. Diese Größe steuert man über Rechte, Freigaben und Grenzen.</p>
+
+    <h2>Least Privilege: bei Automationskonten oft vergessen, bei Agenten Pflicht</h2>
+    <p>Ehrlich gesagt ist das Thema nicht neu. Viele Tenants haben App-Registrierungen mit <code>DeviceManagementManagedDevices.ReadWrite.All</code>, obwohl das Skript dahinter nur einen Bericht baut. Es war beim Einrichten einfach schneller. Bei einem Skript ist das unschön, bei einem Agenten gefährlich, weil er selbst wählt, welche dieser Rechte er nutzt.</p>
+    <p>Was ich für Automationskonten und Agenten gleichermaßen für richtig halte:</p>
+    <ul>
+    <li><strong>Lesen und Schreiben trennen.</strong> Ein Bericht braucht <code>Read.All</code>. Schreibrechte bekommt nur, was wirklich etwas ändert, und Geräteaktionen wie Sync, Neustart oder Löschen laufen über das eigene Recht <code>DeviceManagementManagedDevices.PrivilegedOperations.All</code>.</li>
+    <li><strong>Ein Konto pro Aufgabe.</strong> Nicht ein großes „Automation“-Konto für alles. Wenn ein Agent Unsinn macht, will ich genau diesen einen abschalten können.</li>
+    <li><strong>Keine Geheimnisse im Klartext.</strong> Managed Identity statt Client Secret, wo es geht. Ein Secret in einer Konfigurationsdatei liest ein Agent mit Dateizugriff im Zweifel mit.</li>
+    <li><strong>Den Rahmen in Intune eng ziehen.</strong> Eigene RBAC-Rolle und Scope Tags, damit ein Agent für eine Abteilung auch nur deren Geräte sieht.</li>
+    <li><strong>Nie unter dem eigenen Admin-Konto.</strong> Dann handelt der Agent mit allen Rechten, die ich habe, und im Protokoll steht mein Name.</li>
+    </ul>
+
+    <h2>Fünf Fragen, die jeder KI-Agent beantworten muss</h2>
+    <p>Wenn irgendwo ein neuer Agent dazukommen soll, würde ich ihn an diesen fünf Fragen messen. Kann man eine davon nicht beantworten, darf er nur lesen.</p>
+    <ol>
+    <li><strong>Wer ist er?</strong> Eine eigene Identität statt eines geliehenen Kontos. Microsoft hat dafür <a href="https://learn.microsoft.com/de-de/entra/agent-id/" rel="noopener" target="_blank">Entra Agent ID</a>: Agenten bekommen eigene Identitäten, die nach einer gemeinsamen Vorlage, einem sogenannten Blueprint, angelegt werden.</li>
+    <li><strong>Wem gehört er?</strong> Jeder Agent braucht eine verantwortliche Person. Entra nennt das Sponsor und bringt Lifecycle-Workflows mit, die die Verantwortung weitergeben, wenn jemand die Rolle wechselt oder geht. Sonst laufen in zwei Jahren Agenten, die niemand mehr kennt.</li>
+    <li><strong>Was darf er?</strong> Minimale Rechte, siehe oben. Dazu Conditional Access für Agenten: Microsoft hat Vorlagen ergänzt, zum Beispiel um Agenten mit hohem Risiko zu blockieren.</li>
+    <li><strong>Wer gibt frei?</strong> Alles, was etwas ändert, braucht eine menschliche Freigabe, zumindest am Anfang. In Intune gibt es mit Multi Admin Approval schon ein Vier-Augen-Prinzip für Änderungen, und der Change Review Agent von Security Copilot soll genau diese Anträge vorab bewerten. Vorgeführt wurde er mir, selbst getestet habe ich ihn noch nicht.</li>
+    <li><strong>Wer schaut hin, und wie stoppt man ihn?</strong> Jeder Werkzeugaufruf gehört ins Protokoll. Und es muss einen Notaus geben, der ohne langes Suchen funktioniert: Identität deaktivieren, fertig. Den Überblick, welche Agenten es überhaupt gibt, soll <a href="https://learn.microsoft.com/de-de/microsoft-agent-365/overview" rel="noopener" target="_blank">Agent 365</a> liefern, seit Mai 2026 allgemein verfügbar.</li>
+    </ol>
+
+    <h2>Schatten-KI: die Agenten, von denen niemand weiß</h2>
+    <p>Die schwierigsten Agenten sind nicht die, die die IT selbst einführt. Es sind die, die Kollegen auf ihrem Rechner starten, weil sie eine Aufgabe schneller erledigen wollen. Microsoft arbeitet daran, solche lokalen Agenten über Defender und Intune zu erkennen, angefangen mit OpenClaw. Laut Microsoft sollen GitHub Copilot CLI und Claude Code folgen. Das ist bisher eine Preview für Kunden im Frontier-Programm.</p>
+    <p>Verbieten allein hilft da wenig. Wer KI-Agenten komplett blockiert, bekommt sie trotzdem, nur unsichtbar. Besser ist ein offizieller Weg: Welche Werkzeuge sind erlaubt, mit welchen Daten, und wie meldet man einen neuen Agenten an. Bei KI-Apps auf dem Smartphone habe ich das schon ausprobiert. Mit App Protection Policies waren in meinem Test nur die Intune-Varianten von ChatGPT und Claude geschützt, die normalen App-Store-Versionen nicht. Auch das gehört zur Governance: zu wissen, welche Variante man eigentlich erlaubt.</p>
+
+    <h2>Wie ich es im Kleinen halte</h2>
+    <p>Mein Setup ist kein Konzern, aber die Muster sind dieselben:</p>
+    <ul>
+    <li><strong>Hermes Agent</strong> fragt vor jedem verändernden Werkzeugaufruf, und er ist nur über mein privates Tailnet mit Token erreichbar.</li>
+    <li><strong>Der Agent, der diese Blogbeiträge baut,</strong> legt einen Pull Request an. Veröffentlicht wird erst, wenn ich ihn freigebe.</li>
+    <li><strong>Der IntuneAutomation-MCP-Server</strong>, mit dem die KI PowerShell im Stil einer Skriptbibliothek schreibt, arbeitet nur lesend und greift nicht auf meinen Tenant zu.</li>
+    <li><strong>Was die KI vorschlägt, prüfe ich selbst.</strong> Beim <a href="security-audit-github-repos-cloudflare-skill.html">Security-Audit meiner Repos</a> hat der Skill gefunden und Claude Fixes vorgeschlagen, gemergt habe ich.</li>
+    </ul>
+    <p>Lesen ist frei, Schreiben braucht ein Okay. Mehr Regelwerk braucht ein Anfang nicht.</p>
+
+    <h2>Mein Fazit</h2>
+    <p>Governance klingt nach Formularen, ist aber eigentlich nur die Antwort auf eine Frage: Was passiert, wenn der Agent sich irrt? Wer das für jeden Agenten beantworten kann, darf ihm auch mehr zutrauen. Fangt mit einer Liste an, welche Agenten und Automationskonten es bei euch gibt, wem sie gehören und was sie dürfen. Ich wette, schon diese Liste bringt die erste Überraschung.</p>
+    <p><a class="button" href="ki-agenten-erklaert.html">KI-Agenten erklärt</a> <a class="button button-secondary" href="../index.html#blog">Weitere Beiträge</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum.html">Impressum</a>
+      •
+      <a href="../datenschutz.html">Datenschutz</a>
+      •
+      <a href="../apps/hermescontrol-support.html">App Support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>

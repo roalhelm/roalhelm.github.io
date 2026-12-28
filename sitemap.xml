@@ -288,4 +288,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://letmetrythis.dev/blog/ki-agenten-governance-it-betrieb.html</loc>
+    <lastmod>2027-02-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://letmetrythis.dev/blog/ai-agent-governance-it-operations-en.html</loc>
+    <lastmod>2027-02-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="AI agent governance in IT operations: own identity, least privilege, approvals and logging. Five questions to answer before an agent gets write access." />
+  <meta name="keywords" content="AI agent governance, least privilege, Entra Agent ID, Agent 365, automation accounts, Intune, shadow AI, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="en" />
+  <meta property="article:published_time" content="2027-02-17T07:30:00+01:00" />
+  <meta property="article:modified_time" content="2027-02-17T07:30:00+01:00" />
+  <meta property="article:section" content="AI" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="AI agents" />
+  <meta property="article:tag" content="Governance" />
+  <meta property="article:tag" content="Entra" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/ai-agent-governance-it-operations-en.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/ki-agenten-governance-it-betrieb.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/ai-agent-governance-it-operations-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/ki-agenten-governance-it-betrieb.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI agents in IT operations need governance before they get to change anything" />
+  <meta property="og:description" content="An AI agent is an account that makes its own decisions. Five questions on identity, ownership, permissions, approval and logging, with Entra Agent ID and Agent 365." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/ai-agent-governance-it-operations-en.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-agenten-governance-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Cover image: AI agents need governance, with five questions about identity, ownership, permissions, approval and logging" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI agents in IT operations need governance before they get to change anything" />
+  <meta name="twitter:description" content="An AI agent is an account that makes its own decisions. Five questions on identity, ownership, permissions, approval and logging, with Entra Agent ID and Agent 365." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-agenten-governance-en.png" />
+  <title>AI agent governance in IT operations | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "AI agents in IT operations need governance before they get to change anything",
+      "description": "AI agent governance in IT operations: own identity, least privilege, approvals and logging. Five questions to answer before an agent gets write access.",
+      "articleSection": "AI",
+      "keywords": [
+        "AI agent governance",
+        "least privilege",
+        "Entra Agent ID",
+        "Agent 365",
+        "automation accounts",
+        "Intune",
+        "shadow AI"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-agenten-governance-en.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about-en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2027-02-17",
+      "dateModified": "2027-02-17",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/ai-agent-governance-it-operations-en.html"
+      },
+      "inLanguage": "en"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index-en.html" aria-label="LetMeTryThis.dev homepage">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <a href="../index-en.html#blog">Blog</a>
+      <a href="../index-en.html#projects">Projects</a>
+      <a href="../index-en.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Check Microsoft endpoint reachability and service status</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Find the right script for an unhealthy Windows client</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>All Windows updates with KB and build, refreshed daily from Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about-en.html">About</a>
+      <a href="ki-agenten-governance-it-betrieb.html" hreflang="de">DE</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">AI · Governance · 17 February 2027</p>
+    <h1>AI agents in IT operations need governance before they get to change anything</h1>
+
+    <p>When my <a href="hermes-control-local-ai-server-from-iphone-en.html">Hermes Agent</a> at home wants to call a tool that changes something, it asks first. I approve on my iPhone, and only then does it happen. One agent, one user, one approval: in my home office, that is the entire governance model.</p>
+    <p>IT operations is a different story. There are automation accounts, app registrations, runbooks, soon agents inside Intune, and agents that colleagues have built for themselves. The moment one of them can do more than read, you need rules for AI agents. Ideally before the first one does something nobody wanted.</p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-agenten-governance-en.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-agenten-governance-en.png" alt="Cover image: AI agents need governance, with five questions about identity, ownership, permissions, approval and logging" width="1200" height="627" /></a>
+      <figcaption>Five questions before an agent gets write access.</figcaption>
+    </figure>
+    <p><strong>In short:</strong> In operations, an AI agent is just another account that acts. It needs the same rules as an automation account, only stricter: its own identity, a named owner, least privilege, an approval for anything that changes something, and a log. With Entra Agent ID and Agent 365, Microsoft now provides the building blocks. The decisions are still up to each team.</p>
+
+    <h2>An agent is an account that makes its own decisions</h2>
+    <p>A script does what is written in it. An agent decides after every step what to do next. That is its strength, and it is exactly why “it just has the same permissions as me” is not good enough. What an agent reads can give it ideas. A crafted email or a ticket with a hidden instruction is just text to a script, but to an agent it may look like a task. This is called prompt injection, and I touched on it in my <a href="ai-agents-explained-en.html">post about AI agents</a>.</p>
+    <p>So the question is not whether you trust an agent. The question is how much damage it can do if it gets something wrong or someone tricks it. You control that with permissions, approvals and limits.</p>
+
+    <h2>Least privilege: often skipped for automation accounts, mandatory for agents</h2>
+    <p>To be honest, none of this is new. Plenty of tenants have app registrations with <code>DeviceManagementManagedDevices.ReadWrite.All</code> even though the script behind them only builds a report. It was simply quicker to set up. For a script that is untidy. For an agent it is dangerous, because the agent chooses which of those permissions it uses.</p>
+    <p>What I think is right for automation accounts and agents alike:</p>
+    <ul>
+    <li><strong>Separate read and write.</strong> A report needs <code>Read.All</code>. Write permissions only go to things that actually change something, and device actions such as sync, restart or wipe have their own permission, <code>DeviceManagementManagedDevices.PrivilegedOperations.All</code>.</li>
+    <li><strong>One account per task.</strong> Not one big “automation” account for everything. If an agent misbehaves, I want to switch off exactly that one.</li>
+    <li><strong>No secrets in plain text.</strong> Use a managed identity instead of a client secret wherever you can. An agent with file access may well read a secret sitting in a config file.</li>
+    <li><strong>Keep the scope tight in Intune.</strong> A dedicated RBAC role and scope tags, so an agent working for one department only sees that department's devices.</li>
+    <li><strong>Never under your own admin account.</strong> Otherwise the agent acts with every permission you have, and the audit log shows your name.</li>
+    </ul>
+
+    <h2>Five questions every AI agent has to answer</h2>
+    <p>Whenever a new agent is about to be added somewhere, I would measure it against these five questions. If one of them has no answer, the agent only gets to read.</p>
+    <ol>
+    <li><strong>Who is it?</strong> Its own identity rather than a borrowed account. Microsoft offers <a href="https://learn.microsoft.com/en-us/entra/agent-id/" rel="noopener" target="_blank">Entra Agent ID</a> for this: agents get their own identities, created from a shared template called a blueprint.</li>
+    <li><strong>Who owns it?</strong> Every agent needs a person who is accountable for it. Entra calls this a sponsor and comes with lifecycle workflows that hand over sponsorship when someone changes roles or leaves. Otherwise, two years from now, you will have agents running that nobody remembers.</li>
+    <li><strong>What may it do?</strong> Least privilege, see above. On top of that, Conditional Access for agents: Microsoft has added templates, for example to block high-risk agent identities.</li>
+    <li><strong>Who approves?</strong> Anything that changes something needs a human approval, at least at the start. Intune already has Multi Admin Approval as a four-eyes check for changes, and the Security Copilot Change Review Agent is meant to assess exactly those requests up front. I have seen it demoed but have not tested it myself yet.</li>
+    <li><strong>Who is watching, and how do you stop it?</strong> Every tool call belongs in a log. And there has to be a kill switch that works without a search party: disable the identity, done. <a href="https://learn.microsoft.com/en-us/microsoft-agent-365/overview" rel="noopener" target="_blank">Agent 365</a>, generally available since May 2026, is meant to give you the overview of which agents exist at all.</li>
+    </ol>
+
+    <h2>Shadow AI: the agents nobody knows about</h2>
+    <p>The hardest agents are not the ones IT introduces. They are the ones colleagues start on their own machines because they want to get a task done faster. Microsoft is working on detecting such local agents through Defender and Intune, starting with OpenClaw. According to Microsoft, GitHub Copilot CLI and Claude Code are to follow. For now this is a preview for customers in the Frontier program.</p>
+    <p>Blocking alone does not help much. If you block AI agents completely, you still get them, just invisible. A better approach is an official path: which tools are allowed, with which data, and how to register a new agent. I have already tried this for AI apps on phones. With App Protection Policies, only the Intune versions of ChatGPT and Claude were protected in my test, not the regular App Store versions. That is governance too: knowing which version you are actually allowing.</p>
+
+    <h2>How I handle it on a small scale</h2>
+    <p>My setup is not an enterprise, but the patterns are the same:</p>
+    <ul>
+    <li><strong>Hermes Agent</strong> asks before every tool call that changes something, and it is only reachable through my private tailnet with a token.</li>
+    <li><strong>The agent that builds these blog posts</strong> opens a pull request. Nothing goes live until I approve it.</li>
+    <li><strong>The IntuneAutomation MCP server</strong>, which lets the AI write PowerShell in the style of a script library, is read-only and has no access to my tenant.</li>
+    <li><strong>I review what the AI suggests myself.</strong> In the <a href="security-audit-github-repos-cloudflare-skill-en.html">security audit of my repos</a>, the skill found the issues and Claude proposed fixes, but I did the merging.</li>
+    </ul>
+    <p>Reading is free, writing needs an OK. You do not need more rules than that to get started.</p>
+
+    <h2>My take</h2>
+    <p>Governance sounds like paperwork, but really it is the answer to one question: what happens if the agent gets it wrong? If you can answer that for every agent, you can also trust it with more. Start with a list of which agents and automation accounts you have, who owns them and what they are allowed to do. I bet that list alone holds the first surprise.</p>
+    <p><a class="button" href="ai-agents-explained-en.html">AI agents explained</a> <a class="button button-secondary" href="../index-en.html#blog">More posts</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum-en.html">Imprint</a>
+      •
+      <a href="../datenschutz-en.html">Privacy</a>
+      •
+      <a href="../apps/hermescontrol-support-en.html">App support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>
