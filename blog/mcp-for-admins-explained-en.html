@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="What is MCP? The Model Context Protocol in five minutes for admins: host, client, server, tools, resources, prompts and what to watch for security-wise." />
+  <meta name="keywords" content="MCP, Model Context Protocol, MCP server, MCP tools, AI agents, Intune MCP, IntuneAutomation MCP, Claude, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="en" />
+  <meta property="article:published_time" content="2027-01-27T07:30:00+01:00" />
+  <meta property="article:modified_time" content="2027-01-27T07:30:00+01:00" />
+  <meta property="article:section" content="AI" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="MCP" />
+  <meta property="article:tag" content="AI agents" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/mcp-for-admins-explained-en.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/mcp-fuer-admins-erklaert.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/mcp-for-admins-explained-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/mcp-fuer-admins-erklaert.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="MCP for admins in 5 minutes: servers, tools, resources" />
+  <meta property="og:description" content="The Model Context Protocol in five minutes: how an AI agent reaches Intune and friends, what tools, resources and prompts are and which servers I use." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/mcp-for-admins-explained-en.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-mcp-admins-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Cover image: MCP for admins in 5 minutes, showing host, client and server and the three building blocks tools, resources and prompts" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MCP for admins in 5 minutes: servers, tools, resources" />
+  <meta name="twitter:description" content="The Model Context Protocol in five minutes: how an AI agent reaches Intune and friends, what tools, resources and prompts are and which servers I use." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-mcp-admins-en.png" />
+  <title>MCP for admins: servers, tools, resources | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "MCP for admins in 5 minutes: servers, tools, resources",
+      "description": "What is MCP? The Model Context Protocol in five minutes for admins: host, client, server, tools, resources, prompts and what to watch for security-wise.",
+      "articleSection": "AI",
+      "keywords": [
+        "MCP",
+        "Model Context Protocol",
+        "MCP server",
+        "MCP tools",
+        "AI agents",
+        "Intune MCP",
+        "IntuneAutomation MCP",
+        "Claude"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-mcp-admins-en.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2027-01-27",
+      "dateModified": "2027-01-27",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/mcp-for-admins-explained-en.html"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is MCP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MCP stands for Model Context Protocol. It is an open standard that AI applications use to connect tools and data. An MCP server offers them once, and every application that speaks MCP can use them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between an MCP server and a skill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A skill tells the AI how to do something. An MCP server gives it what to do it with: data and actions from other systems. The two complement each other."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an MCP server run locally or in the cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both work. The AI application starts a local server as its own process on your machine and reaches a remote server over HTTP. Local servers run with your user rights."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is MCP safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MCP itself is just the protocol. What makes it safe is which servers you allow and which rights you give them. Only connect servers you trust, start with minimal rights and have every change confirmed."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index-en.html" aria-label="LetMeTryThis.dev homepage">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <a href="../index-en.html#blog">Blog</a>
+      <a href="../index-en.html#projects">Projects</a>
+      <a href="../index-en.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Check Microsoft endpoint reachability and service status</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Find the right script for an unhealthy Windows client</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>All Windows updates with KB and build, refreshed daily from Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about-en.html">About</a>
+      <a href="mcp-fuer-admins-erklaert.html" hreflang="de">DE</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">AI · MCP · 27 January 2027</p>
+    <h1>MCP for admins in 5 minutes: servers, tools, resources</h1>
+
+    <p>In the <a href="ai-agents-explained-en.html">post about AI agents</a> I wrote that an agent without tools is just a chatbot again. That leaves an obvious question: how does an agent actually get to Intune, a script library or a mailbox? The answer has three letters: MCP.</p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-mcp-admins-en.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-mcp-admins-en.png" alt="Cover image: MCP for admins in 5 minutes, showing host, client and server and the three building blocks tools, resources and prompts" width="1200" height="627" /></a>
+      <figcaption>Three roles, three building blocks. That is all you need to get started.</figcaption>
+    </figure>
+    <p><strong>In short:</strong> MCP, the Model Context Protocol, is an open standard that AI applications use to connect tools and data. An MCP server offers tools, resources and prompts, and every application that speaks MCP can use them. For admins this means you build a connection once instead of once per AI. In return, every server raises the same question as every service account: what is it allowed to do?</p>
+
+    <h2>What MCP is and why it exists</h2>
+    <p>Every AI application used to have its own way of connecting tools. If you wanted Intune in three applications, you needed three integrations. MCP turns that into one shared interface. The official documentation compares it to USB-C: one port, lots of devices.</p>
+    <p>Anthropic published MCP at the end of 2024. It is now developed in the open and supported by Claude, ChatGPT, GitHub Copilot, VS Code and many others. The current version of the specification is dated <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" rel="noopener" target="_blank">28 July 2026</a>.</p>
+
+    <h2>Host, client, server: who talks to whom</h2>
+    <ul>
+    <li><strong>Host:</strong> the AI application you work in, for example Claude Desktop, Claude Code or VS Code.</li>
+    <li><strong>Client:</strong> the part of the host that talks to exactly one server. Connect three servers and you get three clients.</li>
+    <li><strong>Server:</strong> the program that offers tools and data, for example for Intune, GitHub or a set of docs.</li>
+    </ul>
+    <p>A server either runs locally on your machine, in which case the host starts it as its own process and talks to it over standard input and output (stdio). Or it runs somewhere on the network and is reached over HTTP (Streamable HTTP). Local means the server runs with your rights. Remote means you sign in, usually with OAuth.</p>
+
+    <h2>Tools, resources, prompts: what an MCP server offers</h2>
+    <ul>
+    <li><strong>Tools</strong> are functions the model can call on its own, such as “find devices” or “get script”. The model only knows them by name, description and parameters. Tools are how an agent takes action.</li>
+    <li><strong>Resources</strong> are data the application can read and pass along as context, such as a file, a style guide or a list of policies. They have an address like <code>intune://about</code>.</li>
+    <li><strong>Prompts</strong> are ready-made templates that you pick as the user, often as a slash command. For example “check device” with the device name as a parameter.</li>
+    </ul>
+    <p>Rule of thumb: the model controls tools, the application controls resources, you control prompts. In practice tools matter most by far, and many servers offer nothing else.</p>
+
+    <h2>MCP servers I use as an admin</h2>
+    <p>Since the <a href="security-audit-github-repos-cloudflare-skill-en.html">security audit of my repos</a> I have the <a href="https://www.intuneautomation.com/mcp/" rel="noopener" target="_blank">IntuneAutomation</a> MCP server connected to Claude. It serves a library of Intune scripts, is read-only and never touches my tenant. Before Claude writes a new script, it looks for a similar one there and pulls the library’s conventions. That is exactly what MCP is for: knowledge the AI would not have otherwise.</p>
+    <p>Also worth a look for Intune admins is Microsoft’s own <a href="https://learn.microsoft.com/graph/mcp-server/overview" rel="noopener" target="_blank">MCP Server for IT Admins</a>, formerly “MCP Server for Enterprise”. It reads Entra and Intune through Microsoft Graph, Intune read-only. It only uses delegated permissions, so it can never do more than the signed-in admin, and changes in Entra have to be confirmed. I have not tested it myself yet.</p>
+    <p>And since the best way to understand a protocol is to use it: next week I build my own small MCP server for Intune that only reads.</p>
+
+    <h2>Five rules before you connect an MCP server</h2>
+    <ol>
+    <li><strong>Only servers you trust.</strong> A local server is a program running with your rights. Treat it like any other software you install.</li>
+    <li><strong>Read first, write later.</strong> Start with servers or permissions that only read. Add tools that change things once you trust the results.</li>
+    <li><strong>Minimal rights.</strong> A server that reads devices does not need access to users or mail. Delegated permissions are a good start because they never go beyond your own.</li>
+    <li><strong>Confirm every change.</strong> Have every call that changes something confirmed. Most hosts ask anyway, so do not switch that off.</li>
+    <li><strong>Answers are data, not orders.</strong> Tool descriptions and results can contain hidden instructions too. It is the same prompt injection as with an agent reading a mailbox.</li>
+    </ol>
+
+    <h2>Frequently asked questions about MCP</h2>
+    <h3>What is MCP?</h3>
+    <p>MCP stands for Model Context Protocol. It is an open standard that AI applications use to connect tools and data. An MCP server offers them once, and every application that speaks MCP can use them.</p>
+    <h3>What is the difference between an MCP server and a skill?</h3>
+    <p>A skill tells the AI how to do something. An MCP server gives it what to do it with: data and actions from other systems. The two complement each other.</p>
+    <h3>Does an MCP server run locally or in the cloud?</h3>
+    <p>Both work. The AI application starts a local server as its own process on your machine and reaches a remote server over HTTP. Local servers run with your user rights.</p>
+    <h3>Is MCP safe?</h3>
+    <p>MCP itself is just the protocol. What makes it safe is which servers you allow and which rights you give them. Only connect servers you trust, start with minimal rights and have every change confirmed.</p>
+
+    <h2>My take</h2>
+    <p>MCP is less complicated than the acronym suggests: a server offers tools, resources and prompts, and every AI application that speaks MCP can use them. For us admins it is mostly a question of permissions. An MCP server is a way in, and you hand those out deliberately. Next week it gets hands-on.</p>
+    <p><a class="button" href="ai-agents-explained-en.html">Read the AI agents post</a> <a class="button button-secondary" href="../index-en.html#blog">More posts</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum-en.html">Imprint</a>
+      •
+      <a href="../datenschutz-en.html">Privacy</a>
+      •
+      <a href="../apps/hermescontrol-support-en.html">App support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>
