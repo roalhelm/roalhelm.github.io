@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="Einen eigenen MCP-Server für Intune bauen: fünf Tools für Geräte und Compliance, nur Lesezugriff per Graph, delegierte Rechte und Code zum Download." />
+  <meta name="keywords" content="Intune MCP Server, MCP Server erstellen, Model Context Protocol, Microsoft Graph, Intune KI, Python MCP SDK, Claude, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="de" />
+  <meta property="article:published_time" content="2027-02-03T07:30:00+01:00" />
+  <meta property="article:modified_time" content="2027-02-03T07:30:00+01:00" />
+  <meta property="article:section" content="KI" />
+  <meta property="article:tag" content="MCP" />
+  <meta property="article:tag" content="Intune" />
+  <meta property="article:tag" content="Microsoft Graph" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/intune-mcp-server-nur-lesend.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/intune-mcp-server-nur-lesend.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/intune-mcp-server-read-only-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/intune-mcp-server-nur-lesend.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Mein erster MCP-Server für Intune: nur lesend, aber nützlich" />
+  <meta property="og:description" content="Ein eigener MCP-Server für Intune mit fünf Tools: Geräte suchen, alte Check-ins und Compliance prüfen. Nur lesend, mit delegierten Rechten und Code zum Download." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/intune-mcp-server-nur-lesend.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-intune-mcp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Titelbild: Mein erster MCP-Server für Intune, nur lesend, mit der Liste der fünf Tools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mein erster MCP-Server für Intune: nur lesend, aber nützlich" />
+  <meta name="twitter:description" content="Ein eigener MCP-Server für Intune mit fünf Tools: Geräte suchen, alte Check-ins und Compliance prüfen. Nur lesend, mit delegierten Rechten und Code zum Download." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-intune-mcp.png" />
+  <title>Intune MCP-Server bauen, nur lesend | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Mein erster MCP-Server für Intune: nur lesend, aber nützlich",
+      "description": "Einen eigenen MCP-Server für Intune bauen: fünf Tools für Geräte und Compliance, nur Lesezugriff per Graph, delegierte Rechte und Code zum Download.",
+      "articleSection": "KI",
+      "keywords": [
+        "Intune MCP Server",
+        "MCP Server erstellen",
+        "Model Context Protocol",
+        "Microsoft Graph",
+        "Intune KI",
+        "Python MCP SDK",
+        "Claude"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-intune-mcp.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2027-02-03",
+      "dateModified": "2027-02-03",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/intune-mcp-server-nur-lesend.html"
+      },
+      "inLanguage": "de"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kann ich einen MCP-Server für Intune ohne Programmierkenntnisse bauen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein wenig Python solltet ihr lesen können. Das SDK nimmt euch aber das Protokoll ab, ein Tool ist eine normale Funktion mit Beschreibung. Den Rest kann eine KI wie Claude Code gut übernehmen, ihr müsst das Ergebnis nur prüfen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Berechtigungen braucht der Server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Delegiert DeviceManagementManagedDevices.Read.All für die Geräte und DeviceManagementConfiguration.Read.All für die Compliance-Status. Zusätzlich braucht das angemeldete Konto eine Intune-Rolle, die diese Daten lesen darf."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum nicht gleich den MCP-Server von Microsoft nehmen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Für viele Fälle ist der MCP Server for IT Admins von Microsoft die bessere Wahl. Ein eigener Server lohnt sich, wenn ihr genau festlegen wollt, welche Daten die KI sieht, oder Abfragen braucht, die es dort so nicht gibt. Und um zu verstehen, wie MCP funktioniert."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann der Server später auch Geräte synchronisieren oder neu starten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Technisch ja, dafür bräuchte er ein Tool mit POST und das Recht DeviceManagementManagedDevices.PrivilegedOperations.All. Das wäre dann aber ein anderer Server mit anderem Risiko. Ich würde ihn getrennt halten und jede Aktion bestätigen lassen."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="LetMeTryThis.dev Startseite">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Hauptnavigation">
+      <a href="../index.html#blog">Blog</a>
+      <a href="../index.html#projects">Projekte</a>
+      <a href="../index.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Erreichbarkeit der Microsoft-Endpunkte und den Service-Status prüfen</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Das passende Script für einen ungesunden Windows-Client finden</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>Alle Windows-Updates mit KB und Build, täglich frisch von Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about.html">About</a>
+      <a href="intune-mcp-server-read-only-en.html" hreflang="en">EN</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">MCP · Intune · 3. Februar 2027</p>
+    <h1>Mein erster MCP-Server für Intune: nur lesend, aber nützlich</h1>
+
+    <p>„Welche Geräte haben seit einer Woche nicht eingecheckt, und sind davon welche nicht konform?“ Für diese Frage öffne ich normalerweise das Intune Admin Center, setze zwei Filter und exportiere eine Liste. Diesmal wollte ich sie einfach stellen, im Chat, und die KI holt sich die Antwort selbst.</p>
+    <p>Letzte Woche ging es darum, <a href="mcp-fuer-admins-erklaert.html">was MCP ist</a>. Heute baue ich einen eigenen MCP-Server für Intune. Mit einer festen Regel, die schon im <a href="ki-agenten-erklaert.html">Beitrag über KI-Agenten</a> stand: erst lesen, dann schreiben. Dieser Server darf lesen, aber nichts verändern.</p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-intune-mcp.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-intune-mcp.png" alt="Titelbild: Mein erster MCP-Server für Intune, nur lesend, mit der Liste der fünf Tools" width="1200" height="627" /></a>
+      <figcaption>Fünf Tools, alle nur lesend.</figcaption>
+    </figure>
+    <p><strong>Kurz gesagt:</strong> Mit dem MCP Python SDK ist ein Intune-MCP-Server in rund 180 Zeilen gebaut. Meiner hat fünf Tools für Geräte und Compliance, spricht nur per GET mit Microsoft Graph und nutzt delegierte Read-Rechte. Er kann also nie mehr als der angemeldete Admin und nie etwas ändern. Den Code gibt es unten zum Download. Getestet habe ich ihn bisher gegen nachgebaute Graph-Antworten, noch nicht gegen einen echten Tenant.</p>
+
+    <h2>Warum ein eigener MCP-Server für Intune?</h2>
+    <p>Es gibt inzwischen fertige Server, allen voran Microsofts <a href="https://learn.microsoft.com/graph/mcp-server/overview" rel="noopener" target="_blank">MCP Server for IT Admins</a>. Der kann Graph-Abfragen gegen Entra und Intune stellen und ist für viele Fälle die bessere Wahl. Ich wollte trotzdem einen eigenen, aus zwei Gründen.</p>
+    <p>Erstens versteht man ein Protokoll erst, wenn man selbst einen Server geschrieben hat. Zweitens bestimme ich bei einem eigenen Server genau, was die KI sieht: welche Felder, wie viele Einträge, welche Abfragen. Ein allgemeiner Graph-Zugang kann alles abfragen, was die Rechte hergeben. Mein Server kann fünf Dinge, und die gut.</p>
+
+    <h2>Fünf Tools, die nur lesen</h2>
+    <ul>
+    <li><strong><code>find_devices</code></strong> sucht Geräte, deren Name mit einem Text beginnt.</li>
+    <li><strong><code>get_device</code></strong> liefert die Details zu einem Gerät.</li>
+    <li><strong><code>list_stale_devices</code></strong> listet Geräte ohne Check-in seit X Tagen, Standard sind sieben.</li>
+    <li><strong><code>list_noncompliant_devices</code></strong> listet alle nicht konformen Geräte.</li>
+    <li><strong><code>get_device_compliance</code></strong> zeigt, welche Compliance-Richtlinien für ein Gerät gelten und welchen Status sie haben.</li>
+    </ul>
+    <p>Dazu kommt eine Ressource <code>intune://about</code>, die beschreibt, was der Server darf, und ein Prompt <code>geraet_pruefen</code>, der die Tools in sinnvoller Reihenfolge aufruft. Mehr braucht es für die Frage vom Anfang nicht. Die KI kombiniert <code>list_stale_devices</code> und den Compliance-Status selbst.</p>
+
+    <h2>Nur lesend, doppelt abgesichert</h2>
+    <p>„Nur lesend“ ist bei mir keine Absichtserklärung, sondern an zwei Stellen festgemacht:</p>
+    <ol>
+    <li><strong>Im Code gibt es nur GET.</strong> Alle Tools gehen durch eine einzige Funktion, <code>graph_get</code>. POST, PATCH oder DELETE kommen nirgends vor. Wer das ändern will, muss es sichtbar in den Code schreiben.</li>
+    <li><strong>Die App bekommt nur Read-Rechte, und zwar delegiert.</strong> Der Server meldet sich im Namen des Admins an, der ihn benutzt. Er darf also höchstens das, was die App-Rechte und die Intune-Rolle dieses Kontos gemeinsam erlauben.</li>
+    </ol>
+    <p>Dazu kommen ein paar kleinere Grenzen: höchstens 200 Einträge pro Antwort, damit nicht versehentlich der halbe Tenant im Chat landet. Geräte-IDs müssen echte GUIDs sein, damit niemand darüber einen anderen Graph-Pfad baut. Und jedes Tool ist mit <code>readOnlyHint</code> markiert, damit der Host weiß, dass es nichts verändert.</p>
+
+    <h2>So sieht der Code aus</h2>
+    <p>Ich habe den Server zusammen mit Claude Code in Python gebaut, mit dem offiziellen <a href="https://github.com/modelcontextprotocol/python-sdk" rel="noopener" target="_blank">MCP Python SDK</a> in Version 2.4. Ein Tool ist dort eine normale Funktion. Name, Beschreibung und Parameter liest das SDK aus der Funktion und gibt sie an die KI weiter. Gekürzt sieht das so aus:</p>
+    <pre class="code-block"><code>READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False)
+
+def graph_get(path, params=None):
+    """Der einzige Weg zu Graph: GET, mit Paging und Obergrenze."""
+    ...
+    r = _http.get(url, params=params, headers={"Authorization": f"Bearer {_token()}"})
+    ...
+
+@mcp.tool(annotations=READ_ONLY)
+def list_stale_devices(days: int = 7) -&gt; dict:
+    """Listet Geräte, die seit mindestens `days` Tagen nicht eingecheckt haben."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).strftime(...)
+    return _result(graph_get("/deviceManagement/managedDevices",
+        {"$filter": f"lastSyncDateTime le {cutoff}", "$select": DEVICE_FIELDS}))</code></pre>
+    <p>Der Docstring ist dabei nicht nur Dokumentation. Er ist genau der Text, an dem die KI entscheidet, ob sie das Tool aufruft. Deshalb steht dort, was das Tool tut und welche Werte erlaubt sind, und nicht, wie es intern funktioniert.</p>
+    <p>Eine Falle, über die man bei lokalen Servern schnell stolpert: Der Host spricht mit dem Server über die Standardausgabe. Ein einfaches <code>print()</code> zum Debuggen landet mitten im Protokoll. Alles, was nicht Protokoll ist, gehört deshalb nach <code>stderr</code>.</p>
+
+    <h2>Einrichten in vier Schritten</h2>
+    <ol>
+    <li><strong>App registrieren:</strong> Im Entra Admin Center eine neue App-Registrierung für nur diesen Tenant anlegen. Unter Authentifizierung die Plattform „Mobile und Desktopanwendungen“ mit der Umleitungs-URI <code>http://localhost</code> hinzufügen.</li>
+    <li><strong>Rechte vergeben:</strong> Microsoft Graph, delegiert, <code>DeviceManagementManagedDevices.Read.All</code> und <code>DeviceManagementConfiguration.Read.All</code>. Administratorzustimmung erteilen.</li>
+    <li><strong>Installieren:</strong> Python 3.11 oder neuer, ZIP entpacken, eine virtuelle Umgebung anlegen und <code>requirements.txt</code> installieren.</li>
+    <li><strong>Im Host eintragen:</strong> zum Beispiel in Claude Desktop in der <code>claude_desktop_config.json</code>. Beim ersten Aufruf öffnet sich der Browser zur Anmeldung.</li>
+    </ol>
+    <pre class="code-block"><code>{
+  "mcpServers": {
+    "intune-readonly": {
+      "command": "/pfad/zu/.venv/bin/python",
+      "args": ["/pfad/zu/server.py"],
+      "env": {
+        "INTUNE_MCP_TENANT_ID": "&lt;Tenant-ID&gt;",
+        "INTUNE_MCP_CLIENT_ID": "&lt;Client-ID der App&gt;"
+      }
+    }
+  }
+}</code></pre>
+    <p>Tenant-ID und Client-ID sind keine Geheimnisse, ein Client Secret gibt es bei diesem Ablauf gar nicht. Trotzdem gehören sie nicht in ein öffentliches Repo.</p>
+
+    <h2>Was getestet ist und was nicht</h2>
+    <p>Getestet habe ich den Server mit dem MCP-Client aus dem SDK gegen nachgebaute Graph-Antworten: Alle fünf Tools melden sich als nur lesend, das Paging über <code>@odata.nextLink</code> funktioniert, eine ungültige Geräte-ID wird abgelehnt, und bei fehlenden Rechten kommt eine verständliche Meldung statt eines Stacktraces. Jeder Aufruf, den der Server dabei abgeschickt hat, war ein GET.</p>
+    <p>Gegen einen echten Tenant lief er noch nicht. Ob die Filter auf <code>lastSyncDateTime</code> und <code>deviceName</code> in jedem Tenant so greifen wie in der Dokumentation, muss sich dort zeigen. Probiert ihn also erst im Testtenant aus, so wie ich auch.</p>
+
+    <h2>Häufige Fragen zum Intune MCP-Server</h2>
+    <h3>Kann ich einen MCP-Server für Intune ohne Programmierkenntnisse bauen?</h3>
+    <p>Ein wenig Python solltet ihr lesen können. Das SDK nimmt euch aber das Protokoll ab, ein Tool ist eine normale Funktion mit Beschreibung. Den Rest kann eine KI wie Claude Code gut übernehmen, ihr müsst das Ergebnis nur prüfen.</p>
+    <h3>Welche Berechtigungen braucht der Server?</h3>
+    <p>Delegiert DeviceManagementManagedDevices.Read.All für die Geräte und DeviceManagementConfiguration.Read.All für die Compliance-Status. Zusätzlich braucht das angemeldete Konto eine Intune-Rolle, die diese Daten lesen darf.</p>
+    <h3>Warum nicht gleich den MCP-Server von Microsoft nehmen?</h3>
+    <p>Für viele Fälle ist der MCP Server for IT Admins von Microsoft die bessere Wahl. Ein eigener Server lohnt sich, wenn ihr genau festlegen wollt, welche Daten die KI sieht, oder Abfragen braucht, die es dort so nicht gibt. Und um zu verstehen, wie MCP funktioniert.</p>
+    <h3>Kann der Server später auch Geräte synchronisieren oder neu starten?</h3>
+    <p>Technisch ja, dafür bräuchte er ein Tool mit POST und das Recht DeviceManagementManagedDevices.PrivilegedOperations.All. Das wäre dann aber ein anderer Server mit anderem Risiko. Ich würde ihn getrennt halten und jede Aktion bestätigen lassen.</p>
+
+    <h2>Mein Fazit</h2>
+    <p>Ein eigener MCP-Server ist kleiner, als ich gedacht hatte. Die eigentliche Arbeit steckt nicht im Protokoll, sondern in den Entscheidungen: Welche Daten darf die KI sehen, wie viele, und was darf sie auf keinen Fall? Wer das sauber beantwortet, hat einen Server, dem man vertrauen kann. Nächste Woche zeige ich, dass MCP nicht nur für Admin-Daten taugt: ein Server, der einer KI das Design meiner Seiten beibringt.</p>
+    <p><a class="button" href="../assets/downloads/intune-readonly-mcp.zip">Server herunterladen (ZIP)</a> <a class="button button-secondary" href="../index.html#blog">Weitere Beiträge</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum.html">Impressum</a>
+      •
+      <a href="../datenschutz.html">Datenschutz</a>
+      •
+      <a href="../apps/hermescontrol-support.html">App Support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>
