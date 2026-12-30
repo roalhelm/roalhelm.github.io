@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <meta name="description" content="VBScript is disabled by default in 2027. Use event ID 4096 and an Intune remediation script to find where it still runs before that happens." />
+  <meta name="keywords" content="VBScript deprecation, disable VBScript Windows 11, event ID 4096, VBScriptDeprecationAlert, Intune remediation, detection script, Windows 11 24H2, PowerShell, LetMeTryThis.dev" />
+  <meta name="author" content="Ronny Alhelm" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="language" content="en" />
+  <meta property="article:published_time" content="2026-12-30T07:30:00+01:00" />
+  <meta property="article:modified_time" content="2026-12-30T07:30:00+01:00" />
+  <meta property="article:section" content="Intune &amp; Windows" />
+  <meta property="article:tag" content="VBScript" />
+  <meta property="article:tag" content="Intune" />
+  <meta property="article:tag" content="Windows 11" />
+  <meta property="article:tag" content="PowerShell" />
+  <link rel="canonical" href="https://letmetrythis.dev/blog/vbscript-deprecation-find-dependencies-intune-en.html" />
+  <link rel="alternate" hreflang="de" href="https://letmetrythis.dev/blog/vbscript-abschaltung-abhaengigkeiten-finden-intune.html" />
+  <link rel="alternate" hreflang="en" href="https://letmetrythis.dev/blog/vbscript-deprecation-find-dependencies-intune-en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://letmetrythis.dev/blog/vbscript-abschaltung-abhaengigkeiten-finden-intune.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="VBScript is being turned off: how to find where it still runs with Intune" />
+  <meta property="og:description" content="Since 24H2, Windows logs every use of VBScript as event ID 4096. Here is how to collect those events with an Intune remediation, script included." />
+  <meta property="og:url" content="https://letmetrythis.dev/blog/vbscript-deprecation-find-dependencies-intune-en.html" />
+  <meta property="og:site_name" content="LetMeTryThis.dev" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:image" content="https://letmetrythis.dev/assets/img/social-preview-vbscript-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Cover image: VBScript is leaving. Who still uses it? Event ID 4096 from the source VBScriptDeprecationAlert in the Application log" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VBScript is being turned off: how to find where it still runs with Intune" />
+  <meta name="twitter:description" content="Since 24H2, Windows logs every use of VBScript as event ID 4096. Here is how to collect those events with an Intune remediation, script included." />
+  <meta name="twitter:image" content="https://letmetrythis.dev/assets/img/social-preview-vbscript-en.png" />
+  <title>VBScript deprecation: find usage with Intune | LetMeTryThis.dev</title>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261113" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="../assets/img/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "VBScript is being turned off: how to find where it still runs with Intune",
+      "description": "VBScript is disabled by default in 2027. Use event ID 4096 and an Intune remediation script to find where it still runs before that happens.",
+      "articleSection": "Intune & Windows",
+      "keywords": [
+        "VBScript deprecation",
+        "disable VBScript Windows 11",
+        "event ID 4096",
+        "VBScriptDeprecationAlert",
+        "Intune remediation",
+        "detection script",
+        "Windows 11 24H2",
+        "PowerShell"
+      ],
+      "image": [
+        "https://letmetrythis.dev/assets/img/social-preview-vbscript-en.png"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Ronny Alhelm",
+        "url": "https://letmetrythis.dev/about-en.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LetMeTryThis.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://letmetrythis.dev/assets/img/logo-512.png"
+        }
+      },
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://letmetrythis.dev/blog/vbscript-deprecation-find-dependencies-intune-en.html"
+      },
+      "citation": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-frequently-asked-questions/4581478",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When will VBScript be disabled in Windows 11?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With the annual Windows 11 feature update in 2027, the VBSCRIPT Feature on Demand is disabled by default, and on servers from Windows Server 2028. Microsoft has not given an exact date yet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know a device uses VBScript?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From Windows 11 24H2 on, Windows writes a warning with event ID 4096 and the source VBScriptDeprecationAlert to the Application log every time VBScript is used. The event names the program and the process chain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does no event mean there is no dependency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Microsoft points this out explicitly. Rarely running jobs, older Windows versions without the logging and the 10-minute throttling can hide usage. So let the script run for several weeks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I turn VBScript back on after it is disabled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as long as it is available as a Feature on Demand. Use Add-WindowsCapability -Online -Name 'VBSCRIPT~~~~' in an elevated PowerShell, or go to Settings, System, Optional features. It is meant as a bridge, not a permanent fix."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index-en.html" aria-label="LetMeTryThis.dev homepage">
+      <img src="../assets/img/logo-256.webp" alt="LetMeTryThis.dev Logo" width="48" height="48" />
+      <span>LetMeTryThis.dev</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <a href="../index-en.html#blog">Blog</a>
+      <a href="../index-en.html#projects">Projects</a>
+      <a href="../index-en.html#apps">Apps</a>
+      <details class="nav-tools">
+        <summary>Tools</summary>
+        <div class="nav-tools-menu">
+          <a href="/CheckMicrosoftEndpoints/">Microsoft Endpoint Check<small>Check Microsoft endpoint reachability and service status</small></a>
+          <a href="/ClientFixPage/">Client Fix Page<small>Find the right script for an unhealthy Windows client</small></a>
+          <a href="/windows-update-dashboard/">Update Dashboard<small>All Windows updates with KB and build, refreshed daily from Microsoft</small></a>
+        </div>
+      </details>
+      <a href="../about-en.html">About</a>
+      <a href="vbscript-abschaltung-abhaengigkeiten-finden-intune.html" hreflang="de">DE</a>
+      <a class="button button-small" href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+    </nav>
+  </header>
+<main class="page-shell">
+    <p class="eyebrow">Intune · Windows 11 · PowerShell · 30 December 2026</p>
+    <h1>VBScript is being turned off: how to find where it still runs with Intune</h1>
+    <p>On 11 December, Microsoft published an <a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-frequently-asked-questions/4581478" rel="noopener" target="_blank">FAQ on the VBScript deprecation</a>. My first question while reading it was not “when?” but “where?”. Where does VBScript still run on the devices I look after? The good news: Windows tells you, if you look in the right place.</p>
+    <figure class="post-figure">
+      <a href="../assets/img/social-preview-vbscript-en.png" target="_blank" rel="noopener"><img src="../assets/img/social-preview-vbscript-en.png" alt="Cover image: VBScript is leaving. Who still uses it? Event ID 4096 from the source VBScriptDeprecationAlert in the Application log" width="1200" height="627" /></a>
+      <figcaption>Windows logs every use of VBScript. You just have to collect it.</figcaption>
+    </figure>
+    <p><strong>In short:</strong> With the 2027 Windows 11 feature update, VBScript is disabled by default. Since 24H2, Windows writes event 4096 from the source VBScriptDeprecationAlert to the Application log whenever VBScript is used. A detection script in Intune Remediations collects these events from all your devices, so you have a list before you have tickets. The script is below, ready to copy.</p>
+
+    <h2>What happens to VBScript and when</h2>
+    <p>Microsoft is phasing out VBScript in three steps. Only <code>vbscript.dll</code>, the script engine itself, is in scope.</p>
+    <ul>
+    <li><strong>Phase 1, since October 2024:</strong> VBScript is a Feature on Demand (FOD) and enabled by default, starting with Windows 11 24H2 and Windows Server 2025.</li>
+    <li><strong>Phase 2, 2027:</strong> The FOD is disabled by default. This arrives with the annual Windows 11 feature update in 2027 and with Windows Server 2028. Microsoft has not given an exact date.</li>
+    <li><strong>Phase 3, after that:</strong> VBScript is removed from later Windows releases.</li>
+    </ul>
+    <p>Supported Windows releases from 2023 or earlier are not affected. Microsoft’s example is Windows 10 Enterprise LTSC 2021 until 13 January 2027.</p>
+
+    <h2>Where VBScript likes to hide</h2>
+    <p>Hardly anyone writes new .vbs files today. The problem is the old ones nobody remembers: logon scripts from before Intune, scheduled tasks on individual devices, installer packages with VBScript actions, or small vendor tools that start <code>cscript.exe</code> in the background.</p>
+    <p>That is why an inventory of files does not help much. What matters is what actually runs. And Windows now logs that on its own.</p>
+
+    <h2>Event ID 4096: Windows reports every use of VBScript</h2>
+    <p>As soon as a program starts the VBScript engine, Windows writes a warning to the Application log. In Event Viewer you find it under Windows Logs, Application, with the source <code>VBScriptDeprecationAlert</code> and event ID <code>4096</code>. The event has three useful fields:</p>
+    <ul>
+    <li><strong>ProcessName:</strong> the program that loaded VBScript, for example <code>cscript.exe</code> or <code>wscript.exe</code>.</li>
+    <li><strong>ProcessTreeEnhanced:</strong> the process chain with command lines. This usually tells you which .vbs file it was and what started it.</li>
+    <li><strong>CallStack:</strong> how VBScript was invoked.</li>
+    </ul>
+    <p>Three limitations are worth knowing. The enhanced logging only exists on Windows client versions released in 2024 or later, so from 24H2 on. For the same user and the same program, Windows suppresses further events for 10 minutes, and long-running programs may only log once. And Microsoft says it plainly: no event does not mean there is no dependency.</p>
+
+    <h2>The detection script for Intune Remediations</h2>
+    <p>Checking one device by hand is quick. For all devices I use Intune Remediations with a detection script only. There is no remediation script, because there is nothing to fix automatically. I wrote the script with Claude and the <a href="security-audit-github-repos-cloudflare-skill-en.html">IntuneAutomation MCP</a> in the style of the IntuneAutomation library, which did not have a matching script yet.</p>
+    <p>Here is what it does:</p>
+    <ul>
+    <li>It reads the 4096 events from the last 30 days in the Application log.</li>
+    <li>If there are none, it exits with code 0 and the device counts as without issues.</li>
+    <li>If there are some, it groups them by program, adds the process chain of the latest event and exits with code 1. The device then shows up as “with issues”.</li>
+    <li>It also reports whether the VBSCRIPT Feature on Demand is installed.</li>
+    <li>The output is cut to 2,000 characters, because Intune does not show more anyway.</li>
+    </ul>
+    <pre class="code-block"><code>&lt;#
+.TITLE
+    VBScript Usage Detection
+
+.SYNOPSIS
+    Detects whether a Windows device still uses VBScript by reading the VBScriptDeprecationAlert events (ID 4096).
+
+.DESCRIPTION
+    Reads warning events with ID 4096 from the provider VBScriptDeprecationAlert in the
+    Application log for the last days (default 30) and summarizes which host processes
+    loaded VBScript. Returns exit code 1 if usage was found, so the device shows up as
+    "with issues" in Intune Remediations and the summary appears in the pre-remediation
+    detection output column. Also reports the state of the VBSCRIPT Feature on Demand.
+
+.TAGS
+    Remediation,Detection
+
+.PLATFORM
+    Windows
+
+.PERMISSIONS
+    DeviceManagementConfiguration.Read.All
+
+.AUTHOR
+    AI Generated (IntuneAutomation.com)
+
+.VERSION
+    1.0
+
+.CHANGELOG
+    1.0 - Initial release
+
+.LASTUPDATE
+    2026-12-21
+
+.EXAMPLE
+    .\detect-vbscript-usage.ps1
+    Returns exit 1 and a short summary if VBScript was used in the last 30 days.
+
+.NOTES
+    - Runs in SYSTEM context via Intune Remediations (64-bit PowerShell). Detection only, no remediation script needed.
+    - The event is logged from Windows client versions released in 2024 or later (Windows 11 24H2 and newer).
+    - Windows suppresses repeated events for the same user and host for 10 minutes; long-running hosts may log only once.
+    - No events does not prove that there is no dependency (Microsoft FAQ, 2026-12-11). Scheduled or rare jobs may not have run yet.
+    - The Application log may roll over before the lookback period ends; increase the log size if needed.
+    - Intune shows at most 2048 characters of output, so the summary is shortened.
+    - .PERMISSIONS lists the Graph scope an admin needs to read the results in Intune; the script itself makes no Graph calls.
+#&gt;
+
+$ErrorActionPreference = "Stop"
+$LookbackDays = 30
+$MaxOutputLength = 2000
+
+function Get-EventDataValue {
+    param(
+        [System.Diagnostics.Eventing.Reader.EventRecord]$EventRecord,
+        [string]$Name
+    )
+    try {
+        $xml = [xml]$EventRecord.ToXml()
+        $node = $xml.Event.EventData.Data | Where-Object { $_.Name -eq $Name } | Select-Object -First 1
+        if ($node) { return [string]$node.'#text' }
+    }
+    catch {
+        # Fall back to message parsing below
+    }
+    if ($EventRecord.Message -match "$Name\s*[:=]\s*(.+)") { return $Matches[1].Trim() }
+    return $null
+}
+
+try {
+    # ===== FEATURE ON DEMAND STATE =====
+    $fodState = "unknown"
+    try {
+        $capability = Get-WindowsCapability -Online -Name "VBSCRIPT*" -ErrorAction Stop | Select-Object -First 1
+        if ($capability) { $fodState = [string]$capability.State }
+        else { $fodState = "not present (pre-24H2)" }
+    }
+    catch {
+        $fodState = "unknown"
+    }
+
+    # ===== READ EVENTS =====
+    $filter = @{
+        LogName      = "Application"
+        ProviderName = "VBScriptDeprecationAlert"
+        Id           = 4096
+        StartTime    = (Get-Date).AddDays(-$LookbackDays)
+    }
+
+    # Get-WinEvent throws when nothing matches or the provider is missing (pre-24H2); both mean no usage logged
+    $events = @(Get-WinEvent -FilterHashtable $filter -ErrorAction SilentlyContinue)
+
+    if ($events.Count -eq 0) {
+        Write-Output "No VBScript usage in the last $LookbackDays days. FOD: $fodState"
+        exit 0
+    }
+
+    # ===== SUMMARIZE =====
+    $summary = $events | ForEach-Object {
+        $process = Get-EventDataValue -EventRecord $_ -Name "ProcessName"
+        if (-not $process) { $process = "unknown" }
+        [PSCustomObject]@{
+            Process = Split-Path -Path $process -Leaf
+            Time    = $_.TimeCreated
+        }
+    } | Group-Object -Property Process | Sort-Object -Property Count -Descending | ForEach-Object {
+        $last = ($_.Group | Sort-Object -Property Time -Descending | Select-Object -First 1).Time
+        "$($_.Name) x$($_.Count) (last $($last.ToString('yyyy-MM-dd')))"
+    }
+
+    $output = "VBScript used: $($events.Count) events in $LookbackDays days. FOD: $fodState. Hosts: $($summary -join '; ')"
+
+    # Command line of the most recent event helps to find the actual .vbs file
+    $latestTree = Get-EventDataValue -EventRecord $events[0] -Name "ProcessTreeEnhanced"
+    if ($latestTree) {
+        $output += " | Latest: $($latestTree -replace '\s+', ' ')"
+    }
+
+    if ($output.Length -gt $MaxOutputLength) {
+        $output = $output.Substring(0, $MaxOutputLength) + "..."
+    }
+
+    Write-Output $output
+    exit 1
+}
+catch {
+    Write-Output "Detection error: $($_.Exception.Message)"
+    exit 2
+}</code></pre>
+    <p>You can also <a href="../assets/downloads/detect-vbscript-usage.ps1" download>download the script directly</a>.</p>
+
+    <h2>How to set it up in Intune</h2>
+    <ol>
+    <li>In the Intune admin center, go to Devices, Scripts and remediations and create a new remediation.</li>
+    <li>Upload the script as the detection script. Leave the remediation script empty.</li>
+    <li>Keep “Run this script using the logged-on credentials” at No, so it runs as SYSTEM and can read the Application log.</li>
+    <li>Set “Run script in 64-bit PowerShell” to Yes.</li>
+    <li>Assign it to a device group and run it daily.</li>
+    </ol>
+    <p>The results then show up in the device status of the remediation. Add the column for the pre-remediation detection output and you see, per device, which programs used VBScript. Export gives you everything as a CSV.</p>
+
+    <h2>Test it yourself before rolling it out</h2>
+    <p>On a 24H2 test device, a file with one line is enough:</p>
+    <pre class="code-block"><code>'test.vbs
+WScript.Echo "Hello from VBScript"</code></pre>
+    <p>Run it with <code>cscript.exe test.vbs</code> and then run the detection script in an elevated PowerShell. It should return exit code 1 and name <code>cscript.exe</code>.</p>
+    <p>That is exactly what I did in my test tenant: event 4096 showed up in the Application log and the script flagged it with exit code 1. My test tenant is small, so I had to provoke the finding. I will share what it looks like in larger environments in a separate post next year.</p>
+
+    <h2>Found something. Now what?</h2>
+    <p>For each hit there are basically three options. The script is no longer needed and goes away. It gets rewritten in PowerShell. Or it comes from a vendor, and now is a good time to ask for a new version.</p>
+    <p>If something is still not migrated after the 2027 feature update, you can turn VBScript back on as a bridge. That is a stopgap, not a plan:</p>
+    <pre class="code-block"><code>Add-WindowsCapability -Online -Name 'VBSCRIPT~~~~'
+Get-WindowsCapability -Online -Name 'VBSCRIPT*'</code></pre>
+    <p>My advice: let the script run for a few weeks, not just a few days. Jobs that only run at month end or quarter end will otherwise show up when it is too late. And while you are on Windows topics: my <a href="/windows-update-dashboard/">Update Dashboard</a> shows which updates and builds are current.</p>
+
+    <h2>Frequently asked questions about the VBScript deprecation</h2>
+    <h3>When will VBScript be disabled in Windows 11?</h3>
+    <p>With the annual Windows 11 feature update in 2027, the VBSCRIPT Feature on Demand is disabled by default, and on servers from Windows Server 2028. Microsoft has not given an exact date yet.</p>
+    <h3>How do I know a device uses VBScript?</h3>
+    <p>From Windows 11 24H2 on, Windows writes a warning with event ID 4096 and the source VBScriptDeprecationAlert to the Application log every time VBScript is used. The event names the program and the process chain.</p>
+    <h3>Does no event mean there is no dependency?</h3>
+    <p>No. Microsoft points this out explicitly. Rarely running jobs, older Windows versions without the logging and the 10-minute throttling can hide usage. So let the script run for several weeks.</p>
+    <h3>Can I turn VBScript back on after it is disabled?</h3>
+    <p>Yes, as long as it is available as a Feature on Demand. Use Add-WindowsCapability -Online -Name 'VBSCRIPT~~~~' in an elevated PowerShell, or go to Settings, System, Optional features. It is meant as a bridge, not a permanent fix.</p>
+
+    <h2>Conclusion: searching now is cheaper than fixing later</h2>
+    <p>The switch-off does not happen overnight, but it comes with a feature update, and you will roll that out at some point. If you collect now, you go into 2027 with a list of programs and scripts instead of a list of tickets.</p>
+    <p>If the script finds something surprising or you improve it, let me know, ideally on <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a> or LinkedIn.</p>
+
+    <p><a class="button" href="../assets/downloads/detect-vbscript-usage.ps1" download>Download the detection script</a> <a class="button button-secondary" href="../index-en.html#blog">More posts</a></p>
+  </main>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="../assets/img/logo-256.webp" alt="" width="32" height="32" loading="lazy" />© <span id="year"></span> LetMeTryThis.dev</span>
+    <span class="footer-tagline">Explore · Automate · Improve</span>
+    <span>
+      <a href="../impressum-en.html">Imprint</a>
+      •
+      <a href="../datenschutz-en.html">Privacy</a>
+      •
+      <a href="../apps/hermescontrol-support-en.html">App support</a>
+      •
+      <a href="https://github.com/roalhelm" rel="noopener" target="_blank">GitHub</a>
+      •
+      <a href="https://www.linkedin.com/in/ronny-alhelm-3aa28910b" rel="noopener" target="_blank">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="../assets/js/main.js?v=20261113"></script>
+</body>
+</html>
